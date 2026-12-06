@@ -76,6 +76,7 @@ function WorldMap({game, ready, open}) {
       })}
     </div>
     <p className={styles.mapNote}>{levels.length} levels, plus the three builder boards. No timers. Free undo. Nothing is locked.</p>
+    <p className={styles.mapNote}>A different kind of adventure: <Link to="/play/fi-atlas">The FI Atlas</Link>, a visual and proof journey from finite sets to free FI-modules.</p>
   </div>;
 }
 

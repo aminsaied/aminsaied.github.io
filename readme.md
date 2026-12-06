@@ -72,6 +72,7 @@ pages and feeds. Docusaurus also rejects broken internal links during the build.
 | Composition-factor figures and generated data | `aminsaied/src/components/CompositionFactors/` |
 | Standalone Whitney homology playground | `aminsaied/src/pages/explorations/whitney-homology.js`, `aminsaied/src/components/WhitneyLab/` |
 | Partition Quest game and exact rules | `aminsaied/src/pages/play/partition-quest.js`, `aminsaied/src/components/PartitionQuest/` |
+| FI visual/proof adventure (simulated Lean backend) | `aminsaied/src/pages/play/fi-atlas.js`, `aminsaied/src/components/FIAtlas/` |
 | Compact typed-entry lattice prototype | `aminsaied/src/pages/play/partition-builder.js`, `aminsaied/src/components/PartitionBuilder/` |
 | Blog index layout | `aminsaied/src/theme/BlogListPage/index.js` |
 | Shared blog and recent-post summaries | `aminsaied/src/components/PostSummary/index.js` |
@@ -228,6 +229,121 @@ Both build-check commands include `scripts/check-whitney-build.mjs`.
 The isolated model and URL cases are in `scripts/whitney-lab.test.mjs`;
 run them only when requested with
 `node --test aminsaied/scripts/whitney-lab.test.mjs`.
+
+### The FI Atlas prototype
+
+`/play/fi-atlas` is a separate, noindex proof-game mock, linked from the
+partition world map. Its **25 challenges (17 proof challenges and eight visual
+constructions)** cover six chapters: finite bijections (FB), finite injections
+(FI), the inclusion FB to FI, FI-modules, restriction to FB, and principal free
+FI-modules. The final chapter reaches generation, extension, and uniqueness
+using the supplied free-module/Yoneda equivalence. It does not construct that
+equivalence from scratch. Induction from general FB-modules, presentations,
+PD-modules and Whitney homology are future content. The thesis checkout and
+its session are not modified.
+
+The native text editor, diagrams, hints, theorem inventory and small keyboard
+overworld explore the intended design. Click the landscape and use Left/Right
+or A/D to move, Space/Up/W to jump, and Enter near a portal to enter it.
+Chapter buttons and the level list provide equivalent access; keyboard
+movement never captures input in the proof editor. `Ctrl/Cmd+Enter` runs
+the proof recognizer. Entering a level folds the map away to make room for
+the challenge; the World map button reopens it. All six portals have matching
+chapter buttons. The trail has collapsible chapters, with an explicit
+prerequisite graph controlling which discoveries are available.
+
+Each level has two separate stops in the journey trail: a book-marked
+**Lesson**, followed by its **Challenge**. Proofs have numbered circles;
+visual challenges have a small wiring icon. These are 50 navigable stops,
+not 50 earned discoveries. There are no
+separate lesson/challenge tabs in the main panel. Finishing a challenge leads
+to the next lesson; lessons share their challenge's prerequisites but do not
+add completion requirements or discoveries. Switching between a lesson and
+its challenge preserves the draft, hints, diagram and proof state, and the
+selected stop is saved across reloads. `lessons.mjs` supplies
+the conceptual explanations, notation walkthroughs, selected worked examples,
+and unscored prediction questions with feedback for each choice. The pacing
+alternates introductions, transfer of earlier techniques and synthesis;
+worked examples do not reproduce the entire current challenge. Predictions
+are optional and do not award theorems or gate progress.
+
+The toolkit separates facts available **For this level** from **Earned**
+results. Each fact gives its name, input types, statement and meaning, marked
+as a definition, a provided fact, or a result from an earlier level. The inverse
+lesson explains `Equiv`, both inverse laws, dotted theorem application and
+`exact`, using the opposite round trip as its worked example. Tactic buttons
+open a guide before an explicit template-insertion action. On narrow screens,
+the challenge's fact-lookup button reaches the toolkit, and a return button
+brings focus back to the proof without editing it.
+
+`VisualChallenge.js` supports mouse and touch dragging, or choosing source and
+target with clicks, taps, or native keyboard buttons. Wires can be changed or
+removed without a penalty. Diagram-selection puzzles use native checkboxes.
+The eight constructions build a bijection and its inverse, embed three points
+into five, compose injections, transport a coordinate vector, retain the
+arrows seen by restriction (including the empty identity), choose injection
+basis labels, and postcompose those labels. The last puzzle asks for three
+specified source basis images, not an entire linear map's basis table.
+`visualPuzzles.mjs` checks the finite mathematical conditions directly:
+alternative valid bijections/injections work, inverse and composite wires
+must match the given maps, and selections must contain exactly the eligible
+diagrams. A construction earns a visual discovery, not a general theorem.
+Clearing or editing a completed construction does not remove its reward.
+
+`expansion.mjs` and `expansionLessons.mjs` contain the new curriculum. The
+module chapters introduce the actual `SkeletalFI`, `FIModule`, `restrictToFB`,
+`principalFree`, `principalGenerator`, and `principalFreeYonedaEquiv` API from
+the thesis. `Atlas.*` names are game-local exercise results. Lessons explain
+the transition to categorical notation, linear maps versus injective point
+maps, ordered injections versus subsets, naturality, and the meaning of
+generation across degrees. The rational coordinate example is later recognized
+as the principal free module in degree one.
+
+There is **no Lean server and no real Lean proof checking**. `content.mjs` contains
+the goals and sample proof paths; `mockServer.mjs` asynchronously returns
+scripted intermediate goals for those paths. The interface uses player-facing
+labels such as "Run proof" and "Level complete", without mock/prototype badges.
+An expandable **About proof checking** note in the footer distinguishes the
+simulated proof backend from direct finite-construction checks and is also
+associated with the editor for accessibility. `attempts.mjs` dispatches to
+the appropriate checker.
+These presentation labels do not imply Lean verification. The original paths remain
+supported, preserving existing saved completions. Map-equality levels also
+accept their explicit stepwise rewrite paths and `rfl` after supported
+pointwise prefixes; the inverse exercise accepts the fully qualified theorem
+name as well as dotted notation. This is a finite collection of scripted
+alternatives, not general rewrite or tactic evaluation. Unsupported input is
+reported as unsupported, not mathematically invalid. The mock accepts
+whitespace, line comments and semicolon-separated sample steps, but is not a
+Lean parser. Hints and the explicit sample-proof control make every level
+explorable without pretending to support arbitrary Lean. `FB.inverse_apply`
+and `FI.composite_injective` are also game-local exercise names; the original
+foundational names follow the thesis's finite-set API. Sample proofs have not been
+compiled against the thesis in this UI-only prototype.
+
+Browser-local saves retain `fi-atlas-prototype-v1` and version 1. Completed
+attempts are stored separately from editable drafts and revalidated on load.
+Proof values remain strings; construction values are strings containing
+`{"version":1,"choices":[...]}`, with nullable destination indices for wiring
+or booleans for diagram selection. Shape, bounds, mathematical validity, and
+prerequisites are checked before restoring completions. Editing or revisiting
+a completed level does not erase its reward.
+The optional `activeStage` field records the selected lesson or challenge.
+Older saves without it resume the challenge when a nonempty draft exists,
+or the lesson otherwise, retaining their proofs and discoveries.
+The original nine proof IDs keep their original prerequisite chain, so old
+saves retain their earned results and available proof levels even though new
+visual stops are interleaved. The new visual discoveries are never silently
+awarded. They form their own prerequisite chain and are required, together
+with the original bridge chapter, before entering the module chapters.
+Continue finds an available unfinished challenge, including returning to a
+missing construction in an older save.
+Invalid or inaccessible saves produce an explicit error and are not replaced
+without confirmation. Restart affects only this prototype, not other games.
+The standard production and preview checks include
+`scripts/check-fi-atlas-build.mjs`. Model regression cases are in
+`scripts/fi-atlas.test.mjs`; run them only when explicitly requested with
+`node --test aminsaied/scripts/fi-atlas.test.mjs`.
 
 ### Partition Quest
 

@@ -1,0 +1,407 @@
+.atlas {
+  --atlas-paper: #fffefb;
+  --atlas-soft: #f2f1e9;
+  --atlas-ink: #293b35;
+  --atlas-muted: #697269;
+  --atlas-border: #dedfd3;
+  --atlas-green: #356451;
+  --atlas-accent: #aa5739;
+  --atlas-gold: #a37b31;
+  --atlas-glow: #eaf1e5;
+  width: min(1430px, calc(100% - 3rem));
+  margin: 1.2rem auto 0;
+  color: var(--atlas-ink);
+  font-size: .8rem;
+  line-height: 1.6;
+}
+
+:global([data-theme='dark']) .atlas {
+  --atlas-paper: #232d29;
+  --atlas-soft: #2b352f;
+  --atlas-ink: #e2e6d8;
+  --atlas-muted: #adb8a8;
+  --atlas-border: #445044;
+  --atlas-green: #a1d0af;
+  --atlas-accent: #eca27b;
+  --atlas-gold: #e0c081;
+  --atlas-glow: #303f33;
+}
+
+.atlas button {font: inherit; color: inherit; cursor: pointer; min-height: 38px; border: 1px solid var(--atlas-border); border-radius: 5px; background: var(--atlas-paper); padding: .4rem .7rem; touch-action: manipulation;}
+.atlas button:hover:not(:disabled) {border-color: var(--atlas-green); background: var(--atlas-glow);}
+.atlas button:disabled {cursor: default; opacity: .45;}
+.atlas button:focus-visible, .atlas textarea:focus-visible, .atlas summary:focus-visible, .mapScene:focus-visible {outline: 3px solid var(--atlas-gold); outline-offset: 3px;}
+.atlas pre, .atlas code {font-family: var(--ifm-font-family-monospace); font-size: .68rem;}
+.atlas code {background: transparent; border: 0; padding: 0;}
+.atlas pre {margin: 0; border-radius: 0; background: transparent; color: inherit; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere;}
+.atlas h1, .atlas h2, .atlas h3 {color: var(--atlas-ink);}
+.eyebrow {font-family: var(--ifm-font-family-monospace); font-size: .57rem; letter-spacing: .12em; font-weight: 500; margin: 0; color: var(--atlas-muted);}
+.header {display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .9rem;}
+.brand {display: flex; gap: .85rem; align-items: center;}
+.brandMark {font-family: var(--site-serif); font-style: italic; font-size: 2rem; line-height: 1; width: 47px; height: 47px; display: grid; place-items: center; border: 1px solid var(--atlas-green); border-radius: 10px 10px 10px 2px; color: var(--atlas-green); transform: rotate(-5deg);}
+.brand h1 {font-size: 2rem; letter-spacing: -.04em; margin: .1rem 0 0;}
+.brand h1 > span, .lessonHeader h2 > span {color: var(--atlas-accent);}
+.headerActions {display: flex; align-items: center; gap: 1.2rem;}
+.headerActions button {font-size: .65rem; background: transparent; display: flex; align-items: center; gap: 1rem;}
+.journeyCount {font-size: .65rem; color: var(--atlas-muted); font-family: var(--ifm-font-family-monospace);}
+.journeyCount strong {color: var(--atlas-green); font-size: .9rem;}
+.mapSection {margin-bottom: 1.8rem;}
+.mapHeading, .mapLegend {display: flex; align-items: center; justify-content: space-between; gap: .6rem; font-size: .55rem; color: var(--atlas-muted);}
+.mapHeading {font-family: var(--ifm-font-family-monospace); letter-spacing: .06em; margin-bottom: .5rem;}
+.mapHeading > span:first-child {display: flex; align-items: center; gap: .45rem;}
+.liveDot {width: 5px; height: 5px; border-radius: 50%; background: var(--atlas-green);}
+.mapScene {position: relative; border-radius: 9px; overflow: hidden; background: #22383f; width: 100%; outline-offset: 4px; isolation: isolate;}
+.landscape {display: block; width: 100%; max-height: 185px;}
+.portalLabels {display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .4rem; padding: .5rem;}
+.atlas .portalLabels > button {display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; color: #e4ecd9; background: #21383dd9; border: 1px solid #91ae9966; border-radius: 4px; padding: .35rem .3rem; box-shadow: 0 3px 0 #132e3233;}
+.atlas .portalLabels > button:hover:not(:disabled) {background: #334e4b; border-color: #cedaac;}
+.portalLabels > button > span {font-family: var(--ifm-font-family-monospace); font-size: .53rem; color: #d7c698; letter-spacing: .08em;}
+.portalLabels > button > strong {font-family: var(--site-serif); font-size: .83rem; font-weight: 400;}
+.portalLabels > button > small {font-size: .47rem; color: #b7c8bd;}
+.atlas .portalLabels > button:disabled {opacity: .6;}
+.mapLegend {margin-top: .45rem; font-size: .53rem;}
+.mapLegend kbd {font-size: .48rem; color: var(--atlas-ink); padding: .05rem .25rem; margin: 0 .12rem; min-width: 14px; display: inline-block; text-align: center; box-shadow: 0 1px 0 var(--atlas-border); background: var(--atlas-paper); border: 1px solid var(--atlas-border);}
+.desktopHint {margin-left: .4rem;}
+.workspace {display: grid; grid-template-columns: 175px minmax(0, 1fr) 212px; gap: 1.5rem; align-items: start;}
+.chapters {padding: .2rem 1rem 0 0; border-right: 1px solid var(--atlas-border);}
+.chapters > .eyebrow {margin-bottom: 1.3rem;}
+.chapters section {margin-bottom: 1.2rem;}
+.chapters h2 {font-family: var(--ifm-font-family-monospace); display: flex; gap: .6rem; font-size: .76rem; margin: 0 0 .1rem;}
+.chapters h2 > span {color: var(--atlas-gold); font-size: .58rem; align-self: center;}
+.chapters section > p {font-size: .56rem; color: var(--atlas-muted); margin: 0 0 .45rem;}
+.chapters ol {list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .15rem;}
+.chapters ol[hidden] {display: none;}
+.atlas .chapters .chapterToggle {font-family: var(--ifm-font-family-monospace); font-size: .7rem; padding: .25rem 0;}
+.chapterToggle > span {font-size: .55rem; color: var(--atlas-gold);}
+.chapters .chapterToggle > small {margin-left: auto; font-size: .5rem; white-space: nowrap;}
+.chapters li {margin: 0;}
+.atlas .chapters button {width: 100%; display: flex; align-items: center; gap: .55rem; text-align: left; border: 1px solid transparent; padding: .4rem .25rem; font-size: .7rem; background: transparent; border-radius: 4px;}
+.atlas .chapters [data-lesson] {font-size: .65rem; color: var(--atlas-muted);}
+.atlas .chapters button[aria-current='step'] {background: var(--atlas-glow); border-color: var(--atlas-border); color: var(--atlas-green);}
+.chapters button small {display: block; color: var(--atlas-muted); font-size: .53rem; margin-top: .05rem;}
+.levelMark {width: 20px; height: 20px; flex-shrink: 0; display: grid; place-items: center; border: 1px solid var(--atlas-border); border-radius: 50%; font-family: var(--ifm-font-family-monospace); font-size: .52rem;}
+.lessonMark {border-radius: 4px; color: var(--atlas-gold); background: var(--atlas-soft);}
+.lessonMark svg {width: 15px; height: 15px;}
+.visualMark {border-radius: 5px; color: var(--atlas-accent);}
+.visualMark svg {width: 15px; height: 15px;}
+.chapters [aria-current='step'] .levelMark {color: var(--atlas-paper); background: var(--atlas-green); border-color: var(--atlas-green);}
+.nextChapter {border-top: 1px solid var(--atlas-border); padding-top: .8rem;}
+.nextChapter .eyebrow {font-size: .46rem;}
+.nextChapter p {font-family: var(--site-serif); margin: .5rem 0; font-size: .72rem; color: var(--atlas-muted);}
+.nextChapter small {font-size: .5rem; color: var(--atlas-muted);}
+.lesson {min-width: 0;}
+.lessonHeader {margin-bottom: 1rem;}
+.lessonHeader .eyebrow {font-size: .51rem; letter-spacing: .08em;}
+.lessonHeader .eyebrow > span {margin: 0 .45rem; opacity: .5;}
+.lessonHeader h2 {font-size: clamp(1.4rem, 2.2vw, 2rem); letter-spacing: -.035em; margin: .35rem 0 0;}
+.lessonNotes {padding-top: .65rem; border-top: 1px solid var(--atlas-border);}
+.noteHeading {margin: .5rem 0 .85rem;}
+.noteHeading .eyebrow {color: var(--atlas-gold); text-transform: uppercase;}
+.noteHeading h3 {font-size: 1.5rem; margin: .3rem 0 0;}
+.lessonNotes > p {font-size: .85rem; line-height: 1.8; margin: .8rem 0; max-width: 76ch;}
+.lessonNotes h4 {font-family: var(--ifm-font-family-base); font-size: .77rem; font-weight: 600; letter-spacing: 0; margin: 0 0 .65rem;}
+.reading {margin: 1.2rem 0;}
+.reading dl {margin: 0; border-top: 1px solid var(--atlas-border);}
+.reading dl > div {display: grid; grid-template-columns: minmax(140px, .9fr) minmax(0, 1.8fr); gap: 1rem; padding: .8rem .25rem; border-bottom: 1px solid var(--atlas-border);}
+.reading dt {font-weight: 400; overflow-wrap: anywhere;}
+.reading dt code {font-size: .74rem; color: var(--atlas-green);}
+.reading dd {font-size: .77rem; line-height: 1.7; margin: 0;}
+.workedExample {background: var(--atlas-paper); border: 1px solid var(--atlas-border); border-radius: 6px; padding: 1rem; margin: 1.2rem 0;}
+.workedExample h4 {color: var(--atlas-green);}
+.workedExample pre {font-size: .74rem; background: var(--atlas-soft); border-radius: 4px; padding: .85rem;}
+.workedExample p {font-size: .77rem; margin: .75rem 0 0; line-height: 1.75;}
+.prediction {min-width: 0; border: 1px solid var(--atlas-border); border-radius: 6px; background: var(--atlas-paper); margin: 1.3rem 0 1rem; padding: .8rem 1rem;}
+.prediction legend {float: none; width: auto; font-family: var(--site-serif); font-size: 1.1rem; padding: 0 .4rem; color: var(--atlas-ink);}
+.prediction > p:first-of-type {font-size: .85rem; margin: .25rem 0 .8rem; line-height: 1.65;}
+.prediction > div {display: flex; flex-direction: column; gap: .5rem;}
+.atlas .prediction button {display: flex; align-items: center; gap: .65rem; text-align: left; min-height: 46px; font-size: .76rem; padding: .6rem .7rem; background: var(--atlas-soft);}
+.prediction button > span {font-family: var(--ifm-font-family-monospace); color: var(--atlas-gold); font-size: .6rem; flex-shrink: 0;}
+.atlas .prediction button[aria-pressed='true'] {border-color: var(--atlas-green); background: var(--atlas-glow);}
+.predictionFeedback {font-size: .73rem; line-height: 1.7; color: var(--atlas-muted); min-height: 2.5em; margin: .8rem 0 .15rem;}
+.predictionFeedback[data-correct='true'] {color: var(--atlas-green);}
+.lessonTakeaway {border-left: 2px solid var(--atlas-gold); padding: .2rem .8rem; margin: 1.2rem 0;}
+.lessonTakeaway .eyebrow {color: var(--atlas-gold);}
+.lessonTakeaway p {font-size: .77rem; margin: .3rem 0 0; line-height: 1.7;}
+.lessonContinue {display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem 0;}
+.lessonContinue > span {font-size: .62rem; color: var(--atlas-muted); max-width: 32ch;}
+.atlas .lessonContinue button {min-height: 44px; font-size: .72rem; white-space: normal;}
+.challengeGuide {display: flex; justify-content: space-between; align-items: center; gap: .7rem; margin: .2rem 0 .65rem;}
+.challengeGuide p {font-size: .63rem; color: var(--atlas-muted); margin: 0;}
+.atlas .challengeGuide button {font-size: .6rem; color: var(--atlas-green); border-color: transparent; background: transparent; padding-right: 0; text-align: right;}
+.lessonIntro {display: grid; grid-template-columns: minmax(0, 1fr) minmax(210px, .85fr); gap: 1.1rem; align-items: start; margin-bottom: 1rem;}
+.explanation > p {font-size: .82rem; margin: 0 0 .6rem; line-height: 1.7;}
+.definitions {color: var(--atlas-muted); font-size: .61rem;}
+.definitions summary {cursor: pointer; padding: .2rem 0; width: fit-content;}
+.definitions pre {background: var(--atlas-soft); border: 1px solid var(--atlas-border); padding: .6rem; margin: .4rem 0; font-size: .59rem;}
+.definitions small {font-size: .54rem;}
+.mission {border-left: 2px solid var(--atlas-gold); padding-left: .7rem; margin-top: .85rem;}
+.mission .eyebrow {color: var(--atlas-gold); font-size: .49rem;}
+.mission p {font-size: .76rem; margin: .15rem 0 0; line-height: 1.6;}
+.diagram {margin: 0; color: #dce8db; background: #233b42; border: 1px solid #3d5557; border-radius: 7px; overflow: hidden;}
+.diagramTop {padding: .5rem .7rem 0; display: flex; justify-content: space-between; gap: .4rem; font-size: .47rem; color: #b7cfbf; font-family: var(--ifm-font-family-monospace); letter-spacing: .05em;}
+.diagramTop > span:last-child {font-family: var(--ifm-font-family-base); letter-spacing: 0; color: #a7bdba;}
+.diagram svg {display: block; width: 100%; min-height: 110px; max-height: 156px;}
+.diagramLabel {fill: #bcd2cb; font-family: var(--ifm-font-family-monospace); font-size: 13px;}
+.diagramSymbol {fill: #f3d59c; font-family: var(--site-serif); font-size: 23px;}
+.pointLabel {fill: #f4eee0; font-family: var(--ifm-font-family-monospace); font-size: 12px;}
+.diagram figcaption {font-size: .59rem; color: #c4d7ce; line-height: 1.5; padding: .1rem .7rem .65rem; text-align: center;}
+.atlas .diagramButton {color: #ebd09d; border: 0; border-top: 1px solid #48605f; background: #294349; width: 100%; font-size: .52rem; min-height: 30px; border-radius: 0; display: flex; justify-content: center; align-items: center; gap: 1rem;}
+.atlas .diagramButton:hover {background: #36504e; color: #fff0c3;}
+.proofArea {display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .85fr); border: 1px solid var(--atlas-border); border-radius: 7px; overflow: hidden; background: var(--atlas-paper);}
+.editorShell {min-width: 0;}
+.editorHeader {font-family: var(--ifm-font-family-monospace); font-size: .52rem; color: var(--atlas-muted); display: flex; justify-content: space-between; padding: .6rem .8rem; border-bottom: 1px solid var(--atlas-border); background: var(--atlas-soft);}
+.editorHeader > span:first-child {color: var(--atlas-ink); display: flex; gap: .4rem; align-items: center;}
+.fileDot {width: 6px; height: 6px; background: var(--atlas-green); border-radius: 1px;}
+.statement {padding: .7rem .8rem .6rem; font-family: var(--ifm-font-family-monospace); font-size: .68rem; border-bottom: 1px dashed var(--atlas-border); overflow-wrap: anywhere;}
+.statement pre {font-size: .68rem; padding: 0;}
+.keyword {color: var(--atlas-accent);}
+.declaration {color: var(--atlas-green);}
+.editorBody {display: flex; min-height: 111px; max-height: 220px; overflow-y: auto; align-items: stretch;}
+.lineNumbers {flex-shrink: 0; display: flex; flex-direction: column; min-width: 33px; padding: .65rem .45rem; text-align: right; color: var(--atlas-muted); opacity: .6; font-family: var(--ifm-font-family-monospace); font-size: .76rem; line-height: 1.8; user-select: none;}
+.editorBody textarea {resize: vertical; width: 100%; min-width: 0; min-height: 111px; background: transparent; border: 0; color: var(--atlas-ink); padding: .65rem .7rem .65rem .25rem; font-family: var(--ifm-font-family-monospace); font-size: .76rem; line-height: 1.8; border-radius: 0; tab-size: 2; overflow: auto;}
+.editorBody textarea::placeholder {color: var(--atlas-muted); opacity: .75;}
+.editorBody textarea:focus-visible {outline-offset: -3px;}
+.runBar {padding: .45rem .6rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--atlas-border); gap: .5rem;}
+.runBar > span {font-size: .45rem; color: var(--atlas-muted);}
+.atlas .primary {background: var(--atlas-green); color: var(--atlas-paper); border-color: var(--atlas-green); font-size: .63rem; display: inline-flex; align-items: center; justify-content: center; gap: .6rem; white-space: nowrap;}
+.atlas .primary:hover:not(:disabled) {background: var(--atlas-ink); color: var(--atlas-paper);}
+.goalPanel {border-left: 1px solid var(--atlas-border); padding: .65rem .75rem; background: var(--atlas-soft); min-width: 0;}
+.goalHeader {display: flex; justify-content: space-between; align-items: center; color: var(--atlas-muted); font-family: var(--ifm-font-family-monospace); font-size: .49rem; letter-spacing: .08em; margin-bottom: 1rem;}
+.goalCount {display: block; font-family: var(--ifm-font-family-monospace); font-size: .53rem; color: var(--atlas-green); margin-bottom: .55rem;}
+.atlas .hypotheses {font-size: .65rem; color: var(--atlas-muted); padding: 0 0 .6rem;}
+.atlas .target {font-size: .72rem; padding: .55rem 0 0; border-top: 1px solid var(--atlas-border); color: var(--atlas-ink);}
+.target > span {color: var(--atlas-accent);}
+.proofMessage {font-size: .62rem; line-height: 1.6; color: var(--atlas-muted); margin: .75rem 0 0;}
+.proofMessage[data-error='true'] {color: var(--atlas-accent);}
+.unsupportedEnd {font-size: .67rem; color: var(--atlas-accent);}
+.unsupportedEnd p {font-size: .62rem; margin-top: .4rem;}
+.noGoals {padding: .4rem 0;}
+.noGoals > span {display: grid; place-items: center; border-radius: 50%; width: 31px; height: 31px; background: var(--atlas-glow); color: var(--atlas-green); border: 1px solid var(--atlas-green); font-size: 1rem; margin-bottom: .55rem;}
+.noGoals strong {font-size: .72rem; color: var(--atlas-green); font-weight: 500;}
+.noGoals p {font-size: .55rem; color: var(--atlas-muted); margin: .35rem 0 0;}
+.helpBar {display: flex; align-items: center; gap: .6rem; padding: .65rem 0 0;}
+.atlas .helpBar button {border: 0; background: transparent; padding: .15rem .25rem; font-size: .58rem; color: var(--atlas-muted);}
+.helpBar > button:first-child {color: var(--atlas-gold);}
+.helpBar > span {font-size: .49rem; color: var(--atlas-muted); margin-left: auto;}
+.hints {padding: .7rem .8rem; margin-top: .5rem; border: 1px solid var(--atlas-border); background: var(--atlas-soft); border-radius: 5px;}
+.hints p {font-size: .66rem; margin: .25rem 0; display: flex; align-items: start; gap: .55rem;}
+.hints p > span {color: var(--atlas-gold); font-family: var(--ifm-font-family-monospace);}
+.sample {padding: .8rem; border: 1px dashed var(--atlas-border); margin-top: .6rem; border-radius: 5px; background: var(--atlas-paper);}
+.sample strong {font-size: .66rem;}
+.sample p {font-size: .57rem; color: var(--atlas-muted); margin: .25rem 0;}
+.sample pre {margin: .6rem 0; background: var(--atlas-soft); padding: .7rem;}
+.sample button {font-size: .6rem;}
+.success {display: flex; align-items: center; gap: .7rem; padding: .8rem; margin-top: .7rem; background: var(--atlas-glow); border: 1px solid var(--atlas-border); border-radius: 5px;}
+.rewardDiamond {font-size: 1.9rem; line-height: 1; color: var(--atlas-gold);}
+.success strong {font-family: var(--site-serif); color: var(--atlas-green); font-size: .9rem; font-weight: 500;}
+.success p {font-size: .53rem; margin: .15rem 0 0; color: var(--atlas-muted);}
+.success code {font-size: .53rem;}
+.success > button, .finishBadge {margin-left: auto;}
+.finishBadge {font-family: var(--ifm-font-family-monospace); color: var(--atlas-green); font-size: .6rem; white-space: nowrap;}
+.inventory {padding: .8rem .85rem; border: 1px solid var(--atlas-border); border-radius: 7px; background: var(--atlas-paper);}
+.inventory > header {display: flex; align-items: center; gap: .6rem; padding-bottom: .85rem; border-bottom: 1px solid var(--atlas-border);}
+.bookIcon {font-size: 1.35rem; color: var(--atlas-gold); line-height: 1;}
+.inventory h2 {font-size: 1rem; margin: 0;}
+.inventory header p {font-size: .5rem; color: var(--atlas-muted); margin: .2rem 0 0;}
+.referenceSwitch {display: flex; gap: .25rem; margin: .8rem 0;}
+.atlas .referenceSwitch button {flex: 1; font-size: .57rem; min-height: 38px; padding: .3rem .1rem; background: transparent; border-color: transparent;}
+.atlas .referenceSwitch button[aria-pressed='true'] {background: var(--atlas-glow); border-color: var(--atlas-border); color: var(--atlas-green);}
+.referenceIntro {font-size: .66rem; line-height: 1.7; color: var(--atlas-muted); margin: 0 0 .8rem;}
+.factCard {padding: .8rem 0; border-top: 1px solid var(--atlas-border);}
+.factCard > div {display: flex; flex-wrap: wrap; align-items: center; gap: .35rem;}
+.factCard > div > code {font-size: .72rem; overflow-wrap: anywhere; color: var(--atlas-green);}
+.factCard > div > span {font-size: .52rem; color: var(--atlas-gold); border: 1px solid var(--atlas-border); padding: .02rem .22rem; border-radius: 3px;}
+.factCard p {font-size: .72rem; line-height: 1.7; margin: .5rem 0;}
+.atlas .factContext {color: var(--atlas-muted); font-size: .64rem; padding: .15rem 0 .4rem; line-height: 1.7;}
+.factApplication {color: var(--atlas-green);}
+.atlas .factStatement {font-size: .7rem; padding: .4rem; background: var(--atlas-soft); border-radius: 3px;}
+.factCard details {margin-top: .5rem;}
+.factCard summary {font-size: .64rem; color: var(--atlas-muted); cursor: pointer;}
+.factCard details p {font-size: .68rem;}
+.tacticHelp {margin: .7rem 0 .3rem;}
+.tacticHelp p {font-size: .7rem; line-height: 1.7; margin: .6rem 0;}
+.tacticHelp pre {font-size: .66rem; padding: .6rem; border: 1px solid var(--atlas-border); background: var(--atlas-soft); border-radius: 4px;}
+.atlas .tacticHelp button {font-size: .59rem; width: 100%; color: var(--atlas-green); min-height: 40px;}
+.inventoryReturn {display: none;}
+.atlas .tactics button[aria-pressed='true'] {border-color: var(--atlas-green); color: var(--atlas-green); background: var(--atlas-glow);}
+.inventoryLabel {display: flex; justify-content: space-between; align-items: center; margin: 1rem 0 .55rem;}
+.inventoryLabel h3 {font-family: var(--ifm-font-family-base); font-size: .67rem; font-weight: 600; margin: 0; letter-spacing: 0;}
+.inventoryLabel > span {font-size: .48rem; color: var(--atlas-muted);}
+.emptyInventory {text-align: center; padding: .7rem .1rem 1rem; border: 1px dashed var(--atlas-border); border-radius: 5px;}
+.emptyInventory > div {width: 33px; height: 37px; border: 1px solid var(--atlas-border); border-radius: 2px; margin: .2rem auto .6rem; padding: 8px 6px; transform: rotate(-7deg);}
+.emptyInventory > div > span {display: block; height: 1px; margin: 4px 0; background: var(--atlas-border);}
+.emptyInventory p {font-family: var(--site-serif); color: var(--atlas-muted); font-size: .8rem; line-height: 1.45; margin: 0 0 .4rem;}
+.emptyInventory small {font-size: .48rem; color: var(--atlas-muted); display: block; line-height: 1.6; padding: 0 .6rem;}
+.theoremList details {border-bottom: 1px solid var(--atlas-border); padding: .35rem 0;}
+.theoremList summary {cursor: pointer; font-size: .6rem; overflow-wrap: anywhere;}
+.theoremList summary > span {color: var(--atlas-gold); margin: 0 .3rem;}
+.theoremList summary code {font-size: .62rem; color: var(--atlas-green);}
+.theoremList p {font-size: .53rem; color: var(--atlas-muted); margin: .5rem 0;}
+.theoremList pre {font-size: .5rem; padding: .4rem 0;}
+.tactics {display: flex; flex-wrap: wrap; gap: .3rem;}
+.atlas .tactics button {padding: .25rem .5rem; min-height: 34px; background: var(--atlas-soft);}
+.tactics code {font-size: .67rem;}
+.nextReward {margin-top: 1rem; padding: .75rem .65rem; background: var(--atlas-soft); border-radius: 4px;}
+.nextReward > .eyebrow {font-size: .43rem;}
+.nextReward > code {display: block; font-size: .63rem; color: var(--atlas-gold); margin-top: .4rem; overflow-wrap: anywhere;}
+.nextReward p {font-size: .6rem; color: var(--atlas-muted); margin: .4rem 0 0;}
+.epilogue {margin-top: 1rem; padding: 1rem; border: 1px solid var(--atlas-border); background: var(--atlas-paper); border-radius: 5px;}
+.epilogue h3 {font-size: 1.2rem; margin: .4rem 0;}
+.epilogue p {font-size: .72rem; margin: .4rem 0;}
+.epilogue small {font-size: .57rem; color: var(--atlas-muted);}
+.footer {display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; align-items: center; color: var(--atlas-muted); border-top: 1px solid var(--atlas-border); padding: .8rem 0; margin-top: 1.5rem; font-size: .52rem;}
+.footer > div {display: flex; align-items: center; gap: 1rem;}
+.footer a {color: var(--atlas-muted);}
+.atlas .footer button {font-size: .52rem; padding: 0; background: none; border: 0; min-height: 30px; text-decoration: underline; text-underline-offset: 3px;}
+.checkerNote {flex-basis: 100%; width: 100%;}
+.checkerNote summary {cursor: pointer; width: fit-content; padding: .25rem 0;}
+.checkerNote p {font-size: .65rem; line-height: 1.7; max-width: 75ch; margin: .5rem 0;}
+.error {color: var(--atlas-accent); font-size: .65rem; border: 1px solid var(--atlas-accent); padding: .7rem; border-radius: 4px; margin: .5rem 0;}
+.error button {font-size: .6rem; margin: .3rem;}
+.resetConfirm {border: 1px solid var(--atlas-accent); background: var(--atlas-paper); padding: .85rem; border-radius: 5px; margin-bottom: 1rem;}
+.resetConfirm p {font-size: .7rem; margin: 0 0 .5rem;}
+.resetConfirm button {margin-right: .5rem; font-size: .65rem;}
+
+.construction {border: 1px solid var(--atlas-border); border-radius: 7px; overflow: hidden; background: var(--atlas-paper);}
+.construction:focus-visible {outline: 3px solid var(--atlas-gold); outline-offset: 3px;}
+.construction > header {display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .8rem; background: var(--atlas-soft); border-bottom: 1px solid var(--atlas-border);}
+.construction > header > span:last-child {font-family: var(--ifm-font-family-monospace); font-size: .6rem; color: var(--atlas-muted);}
+.constructionInstructions {font-size: .73rem; line-height: 1.7; margin: 0; padding: .8rem;}
+.givenMaps {display: flex; gap: .7rem; padding: .8rem .8rem 0;}
+.givenMaps figure {flex: 1; min-width: 0; margin: 0; border: 1px solid #48605f; border-radius: 6px; background: #233b42; color: #dce8db; overflow: hidden;}
+.givenMaps figcaption {padding: .4rem .6rem 0; font-size: .65rem; color: #efcf99;}
+.givenMaps svg {display: block; width: 100%; max-height: 165px;}
+.givenMaps p {font-family: var(--ifm-font-family-monospace); font-size: .57rem; text-align: center; margin: 0; padding: .4rem;}
+.wireBoard {position: relative; background: #233b42; isolation: isolate;}
+.wireBoard > svg {position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;}
+.sourceTitle, .targetTitle {position: absolute; top: 8px; width: 45%; color: #bcd2cb; font-family: var(--ifm-font-family-monospace); font-size: .6rem; text-align: center;}
+.sourceTitle {left: 0;}
+.targetTitle {right: 0;}
+.atlas .wireNode {position: absolute; transform: translate(-50%, -50%); min-width: 52px; min-height: 40px; padding: .25rem; border: 1px solid #abc7c4; border-radius: 8px; background: #20383f; color: #f4eee0; font-family: var(--ifm-font-family-monospace); font-size: .65rem; user-select: none;}
+.atlas .wireSource {touch-action: none; cursor: grab;}
+.atlas .wireNode:hover:not(:disabled) {background: #365953; border-color: #f3d59c;}
+.atlas .wireNode[aria-pressed='true'] {background: #efcf99; color: #20383f; border-color: #efcf99; cursor: crosshair;}
+.wireNotice {font-size: .7rem; min-height: 3em; padding: .7rem .8rem; margin: 0; color: var(--atlas-muted);}
+.vectorPreview {display: flex; flex-wrap: wrap; gap: .4rem 1rem; padding: .75rem; background: var(--atlas-soft); font-family: var(--ifm-font-family-monospace); font-size: .72rem;}
+.vectorPreview strong {color: var(--atlas-green); font-weight: 500;}
+.vectorPreview small {flex-basis: 100%; font-size: .57rem; color: var(--atlas-muted);}
+.diagramChoices {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; padding: 0 .8rem .8rem;}
+.diagramChoices > label {min-width: 0; margin: 0; padding: .45rem; border: 2px solid var(--atlas-border); border-radius: 6px; background: var(--atlas-soft); cursor: pointer;}
+.diagramChoices > label[data-selected='true'] {border-color: var(--atlas-green); background: var(--atlas-glow);}
+.diagramChoices label > span {display: flex; align-items: start; gap: .4rem; padding: .2rem 0 .4rem; min-height: 2.4rem;}
+.diagramChoices strong {font-size: .67rem; font-weight: 500;}
+.diagramChoices input {flex-shrink: 0; width: 18px; height: 18px; margin: .15rem 0 0; accent-color: var(--atlas-green);}
+.diagramChoices input:focus-visible {outline: 3px solid var(--atlas-gold); outline-offset: 3px;}
+.diagramChoices svg {display: block; width: 100%; background: #233b42; border-radius: 4px;}
+.diagramChoices small {display: block; padding-top: .4rem; font-size: .5rem; color: var(--atlas-muted);}
+.constructionActions {display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; padding: .8rem; border-top: 1px solid var(--atlas-border);}
+.atlas .constructionActions button {font-size: .63rem; min-height: 44px;}
+.constructionActions .primary {margin-left: auto;}
+.constructionFeedback {padding: .8rem; background: var(--atlas-soft); border-top: 1px solid var(--atlas-border);}
+.constructionFeedback strong {font-size: .78rem; font-weight: 500;}
+.constructionFeedback p {font-size: .72rem; line-height: 1.7; margin: .3rem 0 0;}
+.constructionFeedback[data-construction-status='complete'] {background: var(--atlas-glow); color: var(--atlas-green);}
+
+@media (min-width: 1600px) {
+  .atlas {margin-top: 1.7rem;}
+  .landscape {max-height: 210px;}
+  .workspace {gap: 1.8rem; grid-template-columns: 180px minmax(0, 1fr) 230px;}
+}
+@media (max-width: 1150px) {
+  .atlas {width: calc(100% - 2rem);}
+  .workspace {grid-template-columns: 150px minmax(0, 1fr) 185px; gap: 1rem;}
+  .lessonIntro {grid-template-columns: 1fr;}
+  .diagram svg {max-height: 140px;}
+  .diagram {max-width: none;}
+  .diagramTop {font-size: .5rem;}
+  .diagram figcaption {font-size: .57rem;}
+  .proofArea {grid-template-columns: minmax(0, 1fr);}
+  .goalPanel {border-left: 0; border-top: 1px solid var(--atlas-border);}
+  .goalHeader {margin-bottom: .5rem;}
+  .portalLabels > button > strong {font-size: .72rem;}
+  .mapLegend > span:last-child {display: none;}
+  .reading dl > div {grid-template-columns: 1fr; gap: .35rem;}
+  .lessonContinue {align-items: start; flex-direction: column;}
+  .challengeGuide {align-items: start; flex-direction: column; gap: .2rem;}
+}
+@media (max-width: 800px) {
+  .workspace {grid-template-columns: minmax(0, 1fr) 190px;}
+  .chapters {grid-column: 1 / -1; border-right: 0; padding: 0 0 .6rem; border-bottom: 1px solid var(--atlas-border); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: .4rem;}
+  .chapters > .eyebrow, .nextChapter, .chapters section > p {display: none;}
+  .chapters section {min-width: 0; margin: 0;}
+  .chapters section[data-expanded='true'] {grid-column: 1 / -1;}
+  .chapters h2 {font-size: .65rem;}
+  .chapters ol {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0;}
+  .atlas .chapters button {font-size: .59rem; padding: .25rem; min-height: 36px;}
+  .atlas .chapters [data-lesson] {font-size: .59rem;}
+  .chapters button small {display: none;}
+  .mapSection {margin-bottom: 1rem;}
+  .lessonIntro {grid-template-columns: 1fr;}
+  .mapHeading > span:last-child {display: none;}
+  .portalLabels {grid-template-columns: repeat(3, minmax(0, 1fr));}
+  .atlas .portalLabels > button {padding: .3rem;}
+  .portalLabels > button > strong {font-size: .66rem;}
+  .portalLabels > button > small {font-size: .42rem;}
+  .success {flex-wrap: wrap;}
+}
+@media (max-width: 570px) {
+  .atlas {width: calc(100% - 1.25rem); margin-top: .9rem;}
+  .brand {gap: .5rem;}
+  .brandMark {width: 34px; height: 37px; font-size: 1.6rem;}
+  .brand h1 {font-size: 1.55rem;}
+  .brand .eyebrow {font-size: .43rem;}
+  .headerActions {gap: .45rem;}
+  .journeyCount {font-size: .51rem;}
+  .headerActions button {font-size: .5rem; padding: .3rem; gap: .3rem;}
+  .workspace {grid-template-columns: minmax(0, 1fr);}
+  .inventory {margin-top: .2rem;}
+  .inventory .emptyInventory {padding: .5rem;}
+  .inventory .emptyInventory > div {display: none;}
+  .inventory .emptyInventory br {display: none;}
+  .inventory .nextReward {margin-top: .7rem;}
+  .theoremList {display: grid; grid-template-columns: 1fr 1fr; gap: .5rem;}
+  .landscape {width: 100%; height: auto; max-height: none; min-height: 0; margin: 0;}
+  .atlas .portalLabels > button {min-height: 68px; padding: .3rem .1rem;}
+  .portalLabels > button > strong {font-size: .61rem; line-height: 1.4; max-width: 85px;}
+  .portalLabels > button > span {font-size: .45rem;}
+  .portalLabels > button > small {font-size: .42rem; margin-top: .15rem;}
+  .mapLegend {font-size: .48rem;}
+  .desktopHint {display: none;}
+  .lessonHeader h2 {font-size: 1.6rem;}
+  .explanation > p {font-size: .77rem;}
+  .mission p {font-size: .73rem;}
+  .lessonIntro {gap: .8rem;}
+  .proofArea {grid-template-columns: 1fr;}
+  .editorBody textarea {font-size: 16px; min-height: 130px;}
+  .lineNumbers {font-size: 16px;}
+  .statement, .statement pre {font-size: .64rem;}
+  .atlas .target {font-size: .72rem;}
+  .atlas .hypotheses {font-size: .65rem;}
+  .helpBar {flex-wrap: wrap;}
+  .helpBar > span {display: none;}
+  .atlas .helpBar button {font-size: .65rem; min-height: 44px;}
+  .atlas .primary {min-height: 44px;}
+  .atlas .tactics button {min-height: 44px;}
+  .chapters {overflow-x: visible; gap: .4rem;}
+  .chapters section {min-width: 0;}
+  .atlas .chapters button {min-height: 44px; font-size: .57rem; gap: .3rem;}
+  .atlas .chapters [data-lesson] {font-size: .57rem;}
+  .levelMark {width: 18px; height: 18px;}
+  .footer {flex-direction: column; align-items: start; gap: .4rem;}
+  .lessonNotes > p {font-size: .85rem;}
+  .noteHeading h3 {font-size: 1.3rem;}
+  .reading dd, .workedExample p, .prediction button {font-size: .8rem;}
+  .workedExample, .prediction {padding: .75rem;}
+  .referenceIntro, .factCard p, .tacticHelp p {font-size: .75rem;}
+  .atlas .factContext, .atlas .factApplication, .atlas .factStatement {font-size: .7rem;}
+  .tacticHelp pre {font-size: .7rem;}
+  .atlas .referenceSwitch button, .atlas .tacticHelp button {font-size: .7rem; min-height: 44px;}
+  .atlas .inventoryReturn {display: block; width: 100%; margin-top: .65rem; min-height: 44px; font-size: .7rem;}
+  .diagramChoices {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem;}
+  .atlas .wireNode {min-height: 44px;}
+  .givenMaps {gap: .4rem; padding: .5rem .5rem 0;}
+  .constructionActions {padding: .5rem;}
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlas *, .atlas *::before, .atlas *::after {scroll-behavior: auto;}
+}
