@@ -16,6 +16,12 @@ export default function PostSummary({post, heading: Heading = 'h2'}) {
       <div>
         <Heading className="post-summary-title">
           <Link to={post.permalink}>{post.title}</Link>
+          {post.frontMatter?.previewDraft && (
+            <>
+              {' '}
+              <span className="post-draft-label">Draft</span>
+            </>
+          )}
         </Heading>
         <p>{post.description}</p>
         <div className="post-topics">

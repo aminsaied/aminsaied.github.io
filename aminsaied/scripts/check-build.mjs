@@ -25,6 +25,9 @@ const experience = readPage('/experience');
 const blog = readPage('/blog');
 const publications = readPage('/publications');
 const sampleRoute = '/blog/preview/verifiable-rewards';
+const thesisDraftRoute = '/blog/formalizing-my-thesis-in-lean';
+const retiredThesisRoute = '/blog/preview/formalizing-my-thesis-in-lean';
+const previewRoutes = [sampleRoute, thesisDraftRoute];
 const compositionRoute = '/blog/composition-factors';
 const retiredCompositionRoute = '/blog/preview/composition-factors';
 const leanRoute = '/blog/lean-formal-proofs';
@@ -39,11 +42,51 @@ const legacyPosts = [
 const unlistedPosts = [...legacyPosts, sampleRoute];
 const noIndex = /<meta\b(?=[^>]*name="robots")(?=[^>]*content="[^"]*noindex)[^>]*>/;
 
+const thesisDraftSource = readFileSync(
+  new URL('../blog/2026-11-03-formalizing-my-thesis-in-lean.md', import.meta.url),
+  'utf8',
+);
+const thesisFrontMatter = thesisDraftSource.match(/^---\n([\s\S]*?)\n---/)?.[1];
+assert.ok(thesisFrontMatter, 'The thesis post needs front matter');
+assert.match(thesisFrontMatter, /^draft: true$/m, 'The thesis post must remain an unpublished draft');
+assert.match(thesisFrontMatter, /^date: 2026-11-17$/m, 'The post date must override the original source filename');
+assert.ok(
+  !existsSync(fileURLToPath(new URL('../blog/preview/2026-11-03-formalizing-my-thesis-in-lean.md', import.meta.url))),
+  'The thesis post must have one canonical source in the regular blog directory',
+);
+assert.ok(
+  !existsSync(join(build, `${retiredThesisRoute.slice(1)}.html`)),
+  'The old thesis preview URL must not remain after moving the post',
+);
+if (mode === 'production') {
+  assert.ok(
+    !existsSync(join(build, `${thesisDraftRoute.slice(1)}.html`)),
+    'The draft must not have a production page',
+  );
+  for (const file of filesIn(build).filter((file) => file.endsWith('.js'))) {
+    const content = readFileSync(file, 'utf8');
+    assert.ok(!content.includes(thesisDraftRoute), `The draft route leaked into ${file}`);
+    assert.ok(!content.includes('data-thesis-figure'), `The draft widgets leaked into ${file}`);
+  }
+}
+
 assert.equal(
   (blog.match(/class="post-summary"/g) ?? []).length,
-  2,
-  'The blog must list only the current articles',
+  mode === 'preview' ? 3 : 2,
+  'The blog must include the thesis draft only in preview mode',
 );
+for (const html of [home, blog]) {
+  assert.equal(
+    html.includes(`href="${thesisDraftRoute}"`),
+    mode === 'preview',
+    'The thesis draft must be discoverable only in preview listings',
+  );
+  assert.equal(
+    (html.match(/class="post-draft-label"/g) ?? []).length,
+    mode === 'preview' ? 1 : 0,
+    'Preview listings must distinguish the unpublished draft',
+  );
+}
 for (const route of unlistedPosts) {
   assert.ok(!blog.includes(route), `An unlisted post appeared in the blog: ${route}`);
   assert.ok(!home.includes(route), `An unlisted post appeared on the homepage: ${route}`);
@@ -56,6 +99,9 @@ const recentRoutes = [...recent.matchAll(/<h3\b[^>]*><a\b[^>]*href="([^"]+)"/g)]
   .map(([, route]) => route);
 const blogRoutes = [...blog.matchAll(/<h2\b[^>]*><a\b[^>]*href="([^"]+)"/g)]
   .map(([, route]) => route);
+if (mode === 'preview') {
+  assert.equal(blogRoutes[0], thesisDraftRoute, 'The newly dated thesis draft must appear first in preview');
+}
 assert.deepEqual(
   recentRoutes,
   blogRoutes.slice(0, 3),
@@ -256,8 +302,10 @@ assert.match(constraint, /<circle\b(?=[^>]*cx="490")(?=[^>]*cy="220")/);
 const fonts = readdirSync(join(build, 'assets/fonts'));
 assert.ok(fonts.some((font) => font.startsWith('KaTeX_') && font.endsWith('.woff2')));
 
-const sampleExists = existsSync(join(build, `${sampleRoute.slice(1)}.html`));
-assert.equal(sampleExists, mode === 'preview', 'Sample article isolation failed');
+for (const route of previewRoutes) {
+  const previewExists = existsSync(join(build, `${route.slice(1)}.html`));
+  assert.equal(previewExists, mode === 'preview', `Preview article isolation failed: ${route}`);
+}
 assert.ok(existsSync(join(build, `${compositionRoute.slice(1)}.html`)), 'The public composition article is missing');
 assert.ok(!existsSync(join(build, `${retiredCompositionRoute.slice(1)}.html`)), 'The retired preview route was built');
 
@@ -323,9 +371,12 @@ for (const file of filesIn(build).filter((file) => /\.(html|xml|json)$/.test(fil
     `The figure bundle must not be eagerly loaded or prefetched by ${file}`,
   );
   if (mode === 'production') {
-    assert.ok(!content.includes(sampleRoute), `Preview content leaked into ${file}`);
+    for (const route of previewRoutes) {
+      assert.ok(!content.includes(route), `Preview content leaked into ${file}: ${route}`);
+    }
   }
   assert.ok(!content.includes(retiredCompositionRoute), `The retired composition preview route remains in ${file}`);
+  assert.ok(!content.includes(retiredThesisRoute), `The retired thesis preview route remains in ${file}`);
   if (file.endsWith('.html')) {
     assert.doesNotMatch(content, /<footer\b[^>]*\btheme-layout-footer\b/, `Unexpected site footer: ${file}`);
     if (mode === 'preview') {
@@ -341,6 +392,75 @@ if (mode === 'preview') {
   assert.ok((sample.match(/class="katex"/g) ?? []).length >= 10);
   assert.ok((sample.match(/class="katex-display"/g) ?? []).length >= 3);
   assert.match(sample, /application\/x-tex/, 'Accessible math output is missing');
+
+  const thesis = readPage(thesisDraftRoute);
+  assert.match(thesis, noIndex, 'The thesis draft must remain non-indexable');
+  assert.match(
+    thesis,
+    /<time\b[^>]*datetime="2026-11-17[^"]*"[^>]*>November 17, 2026<\/time>/,
+    'The article must display the updated post date',
+  );
+  assert.deepEqual(
+    [...thesis.matchAll(/data-thesis-figure="([^"]+)"/g)].map(([, kind]) => kind),
+    ['blueprint', 'textbook'],
+    'The thesis figures must appear in narrative order',
+  );
+  for (const [kind, label] of [['blueprint', 'blueprint'], ['textbook', 'reader']]) {
+    const figure = thesis.match(new RegExp(`<figure\\b[^>]*data-thesis-figure="${kind}"[\\s\\S]*?<\\/figure>`))?.[0];
+    assert.ok(figure, `The ${kind} figure must render on the server`);
+    assert.match(figure, /data-figure-expanded="false"/, `The ${kind} figure must initially use the article column`);
+    const toggle = figure.match(new RegExp(
+      `<button\\b(?=[^>]*type="button")(?=[^>]*aria-label="Expand ${label}")(?=[^>]*title="Expand ${label}")(?=[^>]*aria-expanded="false")(?=[^>]*aria-controls="([^"]+)")[^>]*><svg\\b[^>]*aria-hidden="true"[\\s\\S]*?<\\/svg><\\/button>`,
+    ));
+    assert.ok(toggle, `The ${kind} figure needs an accessible width toggle`);
+    assert.ok(figure.includes(`id="${toggle[1]}"`), `The ${kind} width toggle must control an existing element`);
+    const expandIcon = 'M15 3h6v6M21 3l-7 7M9 21H3v-6M3 21l7-7';
+    assert.ok(toggle[0].includes(`<path d="${expandIcon}"`), `The ${kind} expansion icon must match its resize directions`);
+  }
+  assert.match(
+    thesis,
+    /<iframe\b(?=[^>]*title="Interactive dependency graph for the thesis formalization")(?=[^>]*loading="lazy")(?=[^>]*src="https:\/\/aminsaied\.github\.io\/thesis-lean\/blueprint\/dep_graph_document\.html")/,
+    'The blueprint must embed the real graph with an accessible title and lazy loading',
+  );
+  assert.match(thesis, /Open full blueprint/, 'The embedded graph needs a direct-link alternative');
+  assert.match(thesis, /Expanding or collapsing reloads the graph to fit and resets its pan and zoom/);
+  const textbook = thesis.match(/<figure\b[^>]*data-thesis-figure="textbook"[\s\S]*?<\/figure>/)?.[0];
+  assert.ok(textbook, 'The textbook reader must render on the server');
+  assert.match(textbook, /Live Verso textbook/);
+  assert.doesNotMatch(textbook, /data-textbook-page|data-textbook-start|starting page|page picker|Open selected page/);
+  assert.equal((textbook.match(/<button\b/g) ?? []).length, 3, 'The reader needs expansion, info, and dialog-close buttons');
+  assert.equal((textbook.match(/<iframe\b/g) ?? []).length, 1, 'The textbook must use a single embedded reader');
+  assert.match(
+    textbook,
+    /<iframe\b(?=[^>]*title="Live textbook for the thesis formalization")(?=[^>]*loading="lazy")(?=[^>]*src="https:\/\/aminsaied\.github\.io\/thesis-lean\/Finite-set-categories___-FB-and-FI\/Skeletal-finite-sets\/")/,
+    'The reader must embed the real Verso book with an accessible title',
+  );
+  assert.match(
+    textbook,
+    /<a\b(?=[^>]*href="https:\/\/aminsaied\.github\.io\/thesis-lean\/Finite-set-categories___-FB-and-FI\/Skeletal-finite-sets\/")(?=[^>]*aria-label="Open textbook \(opens in a new tab\)")(?=[^>]*target="_blank")/,
+    'The textbook reader needs a direct-link alternative',
+  );
+  assert.match(textbook, /aria-label="Live Verso textbook"/);
+  assert.doesNotMatch(textbook, /readerGuide_|readerActivity_|Try it:/);
+  assert.match(textbook, /<noscript>/);
+  const readingGuide = textbook.match(/<dialog\b[^>]*[\s\S]*?<\/dialog>/)?.[0];
+  assert.ok(readingGuide, 'Reading pointers belong in the textbook help dialog');
+  assert.doesNotMatch(readingGuide, /^<dialog\b[^>]*\sopen(?:[=\s>])/);
+  assert.match(readingGuide, /aria-labelledby=/);
+  assert.match(readingGuide, /Using the textbook/);
+  assert.match(readingGuide, /Use the table of contents/);
+  assert.match(readingGuide, /recorded types and proof states/);
+  assert.equal((readingGuide.match(/<li\b/g) ?? []).length, 3);
+  assert.match(readingGuide, /aria-label="Close reading guide"/);
+  const infoButton = textbook.match(/<button\b(?=[^>]*aria-label="Textbook reading guide")(?=[^>]*aria-haspopup="dialog")(?=[^>]*aria-controls="([^"]+)")[^>]*><svg\b[\s\S]*?<\/svg><\/button>/);
+  assert.ok(infoButton, 'The reading guide needs an accessible toolbar icon');
+  assert.ok(readingGuide.includes(`id="${infoButton[1]}"`));
+  assert.match(infoButton[0], /<circle\b/);
+  assert.doesNotMatch(
+    thesis.replace(readingGuide, ''),
+    /A few things to try|Use the table of contents|recorded types and proof states/,
+    'The reading pointers must no longer be repeated outside the info box',
+  );
 }
 
 function checkCompositionArticle() {

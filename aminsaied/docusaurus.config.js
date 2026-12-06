@@ -20,11 +20,12 @@ function recentBlogPosts() {
           !metadata.unlisted && !metadata.frontMatter.unlisted && !metadata.frontMatter.draft,
         )
         .slice(0, 3)
-        .map(({metadata: {title, permalink, date, description, tags}}) => ({
+        .map(({metadata: {title, permalink, date, description, tags, frontMatter}}) => ({
           title,
           permalink,
           date: date.toISOString(),
           description,
+          frontMatter: {previewDraft: frontMatter.previewDraft === true},
           tags: tags.map(({label, permalink: tagPermalink}) => ({label, permalink: tagPermalink})),
         }));
       actions.setGlobalData({posts});
@@ -45,6 +46,15 @@ const config = {
   trailingSlash: false,
   noIndex: isPreview,
   markdown: {
+    async parseFrontMatter(params) {
+      const result = await params.defaultParseFrontMatter(params);
+      // Preview listings include drafts; production retains native draft exclusion.
+      if (isPreview && result.frontMatter.draft === true) {
+        result.frontMatter.draft = false;
+        result.frontMatter.previewDraft = true;
+      }
+      return result;
+    },
     hooks: {
       onBrokenMarkdownLinks: 'throw',
     },

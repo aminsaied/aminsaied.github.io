@@ -1,0 +1,196 @@
+.figure {
+  container-type: inline-size;
+  margin: 2.25rem 0 2.75rem;
+  padding: clamp(0.85rem, 3vw, 1.5rem);
+  border: 1px solid var(--site-border);
+  border-radius: 8px;
+  background: var(--site-surface);
+  color: var(--ifm-font-color-base);
+  font-size: 0.84rem;
+  line-height: 1.6;
+  scroll-margin-top: 6rem;
+}
+
+.figureHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.figure .eyebrow {
+  margin: 0 0 1rem;
+  color: var(--site-muted);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.62rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.figureHeader .eyebrow {
+  margin: 0;
+}
+
+.figureHeader a {
+  font-size: 0.78rem;
+}
+
+.figureActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.figure[data-figure-expanded='true'] {
+  position: relative;
+  z-index: 1;
+  width: var(--figure-expanded-width, 100%);
+  margin-left: var(--figure-expanded-offset, 0);
+}
+
+.blueprint,
+.readerViewport {
+  display: block;
+  width: 100%;
+  height: clamp(28rem, 75vh, 46rem);
+  border: 1px solid var(--site-border);
+  border-radius: 4px;
+  background: white;
+  color-scheme: light;
+}
+
+.readerViewport {
+  --reader-scale: 1;
+  overflow: hidden;
+}
+
+.figure[data-figure-expanded='true'] .readerViewport {
+  /* Paper proportions, with enough reading space on narrow screens. */
+  height: max(clamp(30rem, 85vh, 52rem), 141.4cqw);
+}
+
+.figure[data-figure-expanded='true'] .blueprint {
+  height: clamp(36rem, 90vh, 60rem);
+}
+
+.textbook {
+  display: block;
+  width: calc(100% / var(--reader-scale));
+  height: calc(100% / var(--reader-scale));
+  border: 0;
+  transform: scale(var(--reader-scale));
+  transform-origin: top left;
+}
+
+/* Give the cross-origin book more layout space; keep its mobile breakpoint intact. */
+@container (min-width: 700px) {
+  .readerViewport {
+    --reader-scale: 0.85;
+  }
+}
+
+.figure .figureHelp {
+  margin: 0.65rem 0 0;
+  color: var(--site-muted);
+  font-size: 0.7rem;
+}
+
+.iconControl {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--site-border);
+  border-radius: 4px;
+  background: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.iconControl:hover {
+  border-color: var(--ifm-color-primary);
+}
+
+.iconControl[aria-expanded='true'],
+.iconControl[aria-pressed='true'] {
+  border-color: var(--site-green);
+  color: var(--site-green);
+}
+
+.iconControl {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  padding: 0;
+  text-decoration: none;
+}
+
+.iconControl:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 3px;
+}
+
+.readingGuide {
+  width: min(32rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 1.25rem;
+  overflow: auto;
+  border: 1px solid var(--site-border);
+  border-radius: 8px;
+  background: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
+  box-shadow: 0 12px 48px rgb(0 0 0 / 0.2);
+  font-size: 0.84rem;
+  line-height: 1.65;
+}
+
+.readingGuide::backdrop {
+  background: rgb(0 0 0 / 0.28);
+}
+
+.guideHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.guideHeader h2 {
+  margin: 0;
+  font-family: var(--site-serif);
+  font-size: 1.25rem;
+}
+
+.readingGuide li + li {
+  margin-top: 0.75rem;
+}
+
+.readingGuide > :last-child {
+  margin-bottom: 0;
+}
+
+.caption {
+  margin-top: 1rem;
+  color: var(--site-muted);
+  font-size: 0.78rem;
+}
+
+.caption > :last-child {
+  margin-bottom: 0;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

@@ -24,14 +24,19 @@ yarn --cwd aminsaied start
 
 Open `http://127.0.0.1:3000`. Changes to content and styles reload automatically.
 The development server binds only to the loopback interface.
+It keeps generated routes in `.docusaurus-dev`, separate from the
+`.docusaurus` directory used by builds. Production builds can therefore run
+without removing preview-only routes from the running development server.
 
 `yarn start` enables **preview mode**, without a visible banner. The blog lists
-the public Lean and composition-factors articles. The unlisted layout sample
+the public Lean and composition-factors articles, plus the thesis draft marked **Draft**. The unlisted layout sample
 at `/blog/preview/verifiable-rewards` is available by direct URL in preview
 mode, but never appears in production pages or feeds.
 Preview builds have `noindex` metadata. The start command uses Docusaurus's
 `SIMULATE_PRODUCTION_VISIBILITY=true` setting so unlisted posts also stay out
 of the development server's listings.
+
+The unpublished thesis article opens at `/blog/formalizing-my-thesis-in-lean`. Its blueprint and textbook figures embed public pages and have direct-link alternatives. Each expands independently. The textbook keeps its navigation and proof state; resizing the blueprint reloads its graph. Keep `draft: true` until the author approves publication.
 
 ## Build and check
 
@@ -68,7 +73,8 @@ pages and feeds. Docusaurus also rejects broken internal links during the build.
 | Selected publications | `aminsaied/src/pages/publications.mdx` |
 | Blog posts | `aminsaied/blog/` |
 | Lean proof walkthrough and constraint diagram | `aminsaied/src/components/LeanArticle/` |
-| Preview-only drafts and sample articles | `aminsaied/blog/preview/` |
+| Thesis draft and its live blueprint/textbook figures | `aminsaied/blog/2026-11-03-formalizing-my-thesis-in-lean.md`, `aminsaied/src/components/ThesisArticle/` |
+| Unlisted preview samples | `aminsaied/blog/preview/` |
 | Composition-factor figures and generated data | `aminsaied/src/components/CompositionFactors/` |
 | Blog index layout | `aminsaied/src/theme/BlogListPage/index.js` |
 | Shared blog and recent-post summaries | `aminsaied/src/components/PostSummary/index.js` |
@@ -94,8 +100,18 @@ excerpt.
 The homepage's Recent section automatically shows up to three posts, newest
 first, using the blog metadata provided by Docusaurus. The `recent-blog-posts`
 plugin in `docusaurus.config.js` sends only summary metadata to the homepage,
-not article bodies or interactive figures. Unlisted posts and drafts are
-excluded. Content under `blog/preview/` is excluded from production.
+not article bodies or interactive figures. Unlisted posts are excluded;
+drafts appear only in preview mode with a Draft label. Content under
+`blog/preview/` is excluded from production.
+
+Keep unpublished posts in `blog/` with `draft: true`. Production builds omit
+their pages and bundles entirely. When `SITE_PREVIEW=true`, the Markdown
+front-matter hook includes drafts at their normal URLs and in the preview
+listings. It adds `previewDraft` metadata so blog and homepage summaries show
+a Draft label. Preview builds remain non-indexable; production excludes
+drafts entirely, including from feeds and the sitemap.
+Do not combine `draft: true` with `unlisted: true` in the source; Docusaurus
+rejects that combination.
 
 Set `unlisted: true` in front matter to retain an article's direct URL without
 including it in public listings, feeds, or the sitemap. The six old talks and

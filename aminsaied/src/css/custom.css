@@ -186,6 +186,19 @@ a {
   color: var(--ifm-color-primary);
 }
 
+.post-draft-label {
+  display: inline-block;
+  margin-left: 0.75rem;
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--site-border);
+  border-radius: var(--ifm-global-radius);
+  color: var(--site-muted);
+  font-family: var(--ifm-font-family-base);
+  font-size: 0.7rem;
+  letter-spacing: normal;
+  vertical-align: middle;
+}
+
 .post-summary p {
   color: var(--site-muted);
   font-size: 0.9rem;
