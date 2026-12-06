@@ -16,7 +16,6 @@ export default function Home() {
       <main className={styles.home}>
         <section className={styles.intro} aria-labelledby="intro-heading">
           <div>
-            <p className="eyebrow">Machine learning &amp; mathematics</p>
             <h1 id="intro-heading" className={styles.name}>Amin Saied</h1>
             <p className={styles.bio}>
               I&apos;m a Member of Technical Staff on the Post-training
@@ -68,24 +67,6 @@ export default function Home() {
             </ul>
           </section>
         )}
-
-        <nav className={styles.explore} aria-label="Explore the site">
-          <Link to="/blog">
-            <span className="eyebrow">Notes &amp; ideas</span>
-            <span className={styles.exploreTitle}>The blog <span aria-hidden="true">&#8594;</span></span>
-            <span>Technical writing and worked examples.</span>
-          </Link>
-          <Link to="/experience">
-            <span className="eyebrow">Work &amp; study</span>
-            <span className={styles.exploreTitle}>Experience <span aria-hidden="true">&#8594;</span></span>
-            <span>Industry roles and doctoral research.</span>
-          </Link>
-          <Link to="/publications">
-            <span className="eyebrow">Selected research</span>
-            <span className={styles.exploreTitle}>Publications <span aria-hidden="true">&#8594;</span></span>
-            <span>Work in machine learning and mathematics.</span>
-          </Link>
-        </nav>
       </main>
     </Layout>
   );

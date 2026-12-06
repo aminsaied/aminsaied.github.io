@@ -3,16 +3,14 @@ import Layout from '@theme/Layout';
 import {workHighlights} from '../data/work';
 import styles from './experience.module.css';
 
-export default function Experience() {
+export default function CV() {
   return (
     <Layout
-      title="Experience"
+      title="CV"
       description="Work and experience in machine learning, AI safety, experimentation, and mathematics.">
       <main className={styles.experience}>
         <header className="page-heading">
-          <p className="eyebrow">Work &amp; study</p>
-          <h1 id="work-heading">Work &amp; experience</h1>
-          <p>A few chapters, most recent first.</p>
+          <h1 id="work-heading">CV</h1>
         </header>
         <ol className={styles.timeline} aria-labelledby="work-heading">
           {workHighlights.map((work) => (

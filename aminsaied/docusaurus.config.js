@@ -102,13 +102,9 @@ const config = {
         items: [
           {to: '/', label: 'Home', position: 'right', activeBaseRegex: '^/$'},
           {to: '/blog', label: 'Blog', position: 'right'},
-          {to: '/experience', label: 'Experience', position: 'right'},
           {to: '/publications', label: 'Publications', position: 'right'},
+          {to: '/experience', label: 'CV', position: 'right'},
         ],
-      },
-      footer: {
-        style: 'light',
-        copyright: `&copy; ${new Date().getFullYear()} Amin Saied &middot; Built with care and Docusaurus.`,
       },
       prism: {
         theme: {

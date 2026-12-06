@@ -64,12 +64,7 @@ assert.deepEqual(
 assert.ok(recentRoutes.length > 0 && recentRoutes.length <= 3);
 assert.doesNotMatch(recent, /Editorial draft/);
 
-const homePointers = home.match(/<nav\b[^>]*aria-label="Explore the site"[\s\S]*?<\/nav>/)?.[0];
-assert.ok(homePointers, 'The homepage pointers are missing');
-assert.equal((homePointers.match(/<a\b/g) ?? []).length, 3);
-for (const route of ['/experience', '/blog', '/publications']) {
-  assert.ok(homePointers.includes(`href="${route}"`), `The homepage pointer to ${route} is missing`);
-}
+assert.doesNotMatch(home, /aria-label="Explore the site"/, 'The homepage must not repeat the site navigation');
 assert.doesNotMatch(home, /id="work-heading"/, 'The timeline must not remain on the homepage');
 
 const portraitCaption = home.match(/<figcaption>([\s\S]*?)<\/figcaption>/)?.[1];
@@ -84,6 +79,7 @@ for (const html of [home, blog]) {
   );
 }
 
+assert.match(experience, /<h1\b[^>]*>CV<\/h1>/, 'The CV page must be titled CV');
 const timeline = experience.match(/<ol\b[^>]*aria-labelledby="work-heading"[\s\S]*?<\/ol>/)?.[0];
 assert.ok(timeline, 'The experience timeline is missing');
 assert.deepEqual(
@@ -107,12 +103,19 @@ assert.ok(experience.includes('MAI-Code'), 'The MAI-Code work is missing');
 assert.ok(experience.includes('Led the science pillar within Azure'), 'The safety leadership scope is missing');
 
 for (const html of [home, experience, blog, publications]) {
+  assert.match(
+    html,
+    /<main\b[^>]*>\s*(?:<(?:div|section|header|article)\b[^>]*>\s*)*<h1\b/,
+    'The main content must start with the page title',
+  );
   const navbar = html.match(/<nav\b[^>]*class="[^"]*\bnavbar\b[^"]*"[\s\S]*?<\/nav>/)?.[0];
   assert.ok(navbar, 'The main navbar is missing');
-  assert.match(navbar, /href="\/blog"[\s\S]*href="\/experience"/, 'Blog must precede Experience in the navbar');
-  assert.match(html, /href="\/experience"/, 'Experience navigation is missing');
-  assert.match(html, /href="\/blog"/, 'Blog navigation is missing');
-  assert.match(html, /href="\/publications"/, 'Publications navigation is missing');
+  assert.deepEqual(
+    [...navbar.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>([^<]+)<\/a>/g)]
+      .map(([, href, label]) => [label, href]),
+    [['Home', '/'], ['Blog', '/blog'], ['Publications', '/publications'], ['CV', '/experience']],
+    'The main navigation must link to Home, Blog, Publications, and CV in that order',
+  );
   assert.doesNotMatch(html, /href="\/docs\//, 'Retired documentation is still linked');
   assert.doesNotMatch(
     html,
@@ -122,6 +125,14 @@ for (const html of [home, experience, blog, publications]) {
   if (mode === 'production') {
     assert.doesNotMatch(html, noIndex, 'Public pages must be indexable');
   }
+}
+
+for (const html of [blog, experience, publications]) {
+  assert.match(
+    html,
+    /<\/h1>\s*(?:<\/header>\s*)*<(?:[ou]l\b|div\b[^>]*\brole="group")/,
+    'Posts, roles, or publication filters must immediately follow the page title',
+  );
 }
 
 for (const html of [home, publications]) {
@@ -316,6 +327,7 @@ for (const file of filesIn(build).filter((file) => /\.(html|xml|json)$/.test(fil
   }
   assert.ok(!content.includes(retiredCompositionRoute), `The retired composition preview route remains in ${file}`);
   if (file.endsWith('.html')) {
+    assert.doesNotMatch(content, /<footer\b[^>]*\btheme-layout-footer\b/, `Unexpected site footer: ${file}`);
     if (mode === 'preview') {
       assert.match(content, noIndex, `Preview is indexable: ${file}`);
     }

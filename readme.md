@@ -1,10 +1,10 @@
 # Amin Saied's website
 
 A personal website built with Docusaurus 3, React, and Markdown/MDX. The site
-has four sections: Home, Blog, Experience, and Publications. The homepage has
-an introduction, the three most recent blog posts, and pointers to the other
-sections; the full career timeline is at `/experience`, with team or institution
-headings and job titles below. The website project is in `aminsaied/`.
+has four sections: Home, Blog, Publications, and CV. Each starts with its
+title. Only the homepage has an introduction, followed by up to three recent
+blog posts. The CV keeps its `/experience` URL and lists roles by team or
+institution, with job titles below. The website project is in `aminsaied/`.
 
 The site starts in light mode regardless of the device setting. Visitors can
 switch to dark mode in the navbar, and their choice is remembered.
@@ -64,7 +64,7 @@ pages and feeds. Docusaurus also rejects broken internal links during the build.
 | --- | --- |
 | Introduction and homepage layout | `aminsaied/src/pages/index.js` |
 | Work highlights, most recent first | `aminsaied/src/data/work.js` |
-| Experience page and timeline styles | `aminsaied/src/pages/experience.js`, `aminsaied/src/pages/experience.module.css` |
+| CV page and timeline styles | `aminsaied/src/pages/experience.js`, `aminsaied/src/pages/experience.module.css` |
 | Selected publications | `aminsaied/src/pages/publications.mdx` |
 | Blog posts | `aminsaied/blog/` |
 | Lean proof walkthrough and constraint diagram | `aminsaied/src/components/LeanArticle/` |
