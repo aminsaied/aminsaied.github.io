@@ -10,12 +10,7 @@ export default function BlogListPage({metadata, items, ...props}) {
       <BlogListPageStructuredData metadata={metadata} items={items} {...props} />
       <main className="blog-index-page">
         <header className="page-heading">
-          <p className="eyebrow">Notes &amp; ideas</p>
           <h1>Blog</h1>
-          <p>
-            Writing about machine learning, verifiable rewards, and mathematics.
-            A place for technical notes and worked examples.
-          </p>
         </header>
         <ul className="post-list">
           {items.map(({content: Post}) => (

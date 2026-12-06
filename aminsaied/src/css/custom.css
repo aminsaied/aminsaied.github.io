@@ -20,7 +20,6 @@
   --ifm-navbar-height: 4.25rem;
   --ifm-navbar-background-color: var(--ifm-background-color);
   --ifm-navbar-shadow: none;
-  --ifm-footer-background-color: var(--ifm-background-color);
   --ifm-code-font-size: 85%;
   --ifm-code-background: #eeece7;
   --ifm-global-radius: 5px;
@@ -101,16 +100,6 @@ a {
   text-underline-offset: 0.45em;
 }
 
-.footer {
-  border-top: 1px solid var(--site-border);
-  padding: 1.7rem 1.5rem;
-}
-
-.footer__copyright {
-  color: var(--site-muted);
-  font-size: 0.75rem;
-}
-
 .eyebrow {
   color: var(--site-muted);
   font-family: var(--ifm-font-family-monospace);
@@ -134,14 +123,7 @@ a {
 
 .page-heading h1 {
   font-size: clamp(2.6rem, 6vw, 3.6rem);
-  margin: 0.7rem 0 1.3rem;
-}
-
-.page-heading > p:last-child {
-  max-width: 37rem;
-  color: var(--site-muted);
-  font-size: 1.05rem;
-  margin-bottom: 0;
+  margin: 0;
 }
 
 .blog-index-page,

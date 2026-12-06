@@ -14,7 +14,7 @@
 .name {
   font-size: clamp(3rem, 6vw, 4rem);
   letter-spacing: -0.045em;
-  margin: 0.6rem 0 1.4rem;
+  margin: 0 0 1.4rem;
 }
 
 .bio {
@@ -80,46 +80,6 @@
   white-space: nowrap;
 }
 
-.explore {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 3rem;
-  padding: 2.5rem 0 4.5rem;
-  border-top: 1px solid var(--site-border);
-}
-
-.explore a {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.35rem;
-  color: var(--site-muted);
-  font-size: 0.9rem;
-}
-
-.explore a:hover {
-  text-decoration: none;
-}
-
-.explore a:hover .exploreTitle {
-  color: var(--ifm-color-primary);
-}
-
-.exploreTitle {
-  display: flex;
-  gap: 1.5rem;
-  font-family: var(--site-serif);
-  font-size: 1.65rem;
-  color: var(--ifm-heading-color);
-}
-
-@media (max-width: 900px) {
-  .explore {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-}
-
 @media (max-width: 700px) {
   .intro {
     grid-template-columns: 1fr;
@@ -135,9 +95,5 @@
 
   .portrait figcaption {
     transform: none;
-  }
-
-  .explore {
-    padding-bottom: 3rem;
   }
 }
