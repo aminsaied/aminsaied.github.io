@@ -1,0 +1,80 @@
+.openingHeader { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.openingHeader h3 { margin: 0; font-size: 1.7rem; }
+.collectionCount { white-space: nowrap; font: 1.1rem/1 var(--site-serif); color: var(--site-muted); }
+.collectionCount strong { color: var(--story-ink); font-size: 2.3rem; }
+.discoveryBench { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(150px, 1fr); gap: 1.4rem; }
+.board { position: relative; width: 100%; aspect-ratio: 300 / 260; border: 1px solid var(--story-line); border-radius: 12px; background-color: var(--story-paper); background-image: radial-gradient(var(--story-line) 0.8px, transparent 0.8px); background-size: 15px 15px; isolation: isolate; }
+.threads { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.connection { stroke: var(--story-ink); stroke-width: 5; stroke-linecap: round; transform-origin: 0 0; transition: transform 450ms ease; }
+.connection[data-pair='1'] { stroke: var(--story-rose); stroke-dasharray: 10 7; }
+.looseThread { stroke: var(--story-ink); stroke-width: 3; stroke-dasharray: 5 5; stroke-linecap: round; }
+.peg { position: absolute; display: grid; place-items: center; width: 52px; height: 52px; padding: 0; transform: translate(-50%, -50%); border: 2px solid var(--story-ink); border-radius: 50%; background: var(--story-paper); color: var(--ifm-font-color-base); box-shadow: 0 4px 0 var(--story-line); font: 1.3rem/1 var(--site-serif) !important; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; transition: box-shadow 140ms, background-color 140ms; }
+.peg:hover { box-shadow: 0 2px 0 var(--story-line), 0 0 0 5px var(--story-line); }
+.peg:active { cursor: grabbing; box-shadow: 0 1px 0 var(--story-line); }
+.peg[aria-pressed='true'], .peg[data-drop-target='true'] { background: var(--story-ink); color: var(--story-paper); outline: 3px solid var(--story-rose); outline-offset: 4px; }
+.peg[data-connected='true'] { border-color: var(--story-rose); }
+.boardStamp { position: absolute; bottom: 0.65rem; width: 100%; text-align: center; font: 0.57rem/1.5 var(--ifm-font-family-monospace); text-transform: uppercase; letter-spacing: 0.08em; color: var(--site-muted); pointer-events: none; }
+.collection > p { margin-top: 0; }
+.collectionShelf { display: grid; grid-template-rows: repeat(3, 1fr); gap: 0.6rem; }
+.foundCard, .undiscovered { min-height: 82px; border: 1px solid var(--story-line); border-radius: 6px; background: var(--story-paper); color: inherit; }
+.foundCard { display: flex; align-items: center; gap: 0.55rem; padding: 0.3rem 0.55rem; cursor: pointer; animation: found 300ms ease-out; text-align: left; }
+.foundCard:hover, .foundCard[data-active='true'] { border-color: var(--story-ink); box-shadow: 0 2px 0 var(--story-ink); }
+.foundCard .sketch { width: 72px; flex-shrink: 0; }
+.foundCard strong, .foundCard small { display: block; }
+.foundCard strong { font: 0.85rem/1.5 var(--site-serif); }
+.foundCard small { font-size: 0.63rem; color: var(--site-muted); white-space: nowrap; }
+.undiscovered { display: flex; align-items: center; justify-content: center; gap: 0.7rem; border-style: dashed; background: none; color: var(--site-muted); }
+.undiscovered > span { font: italic 1.7rem/1 var(--site-serif); }
+.undiscovered small { font-size: 0.66rem; }
+.discoveryNotice { min-height: 2.5rem; margin: 0.7rem 0 0; padding: 0.65rem 0.85rem; border-left: 3px solid var(--story-ink); background: var(--story-paper); font-size: 0.8rem; }
+.sketch { display: block; width: 100%; overflow: visible; }
+.sketchPoint { fill: var(--story-paper); stroke: var(--story-ink); stroke-width: 2; }
+.pointLabel { fill: var(--ifm-font-color-base); font: 24px var(--ifm-font-family-monospace); text-anchor: middle; dominant-baseline: central; }
+.permutations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.permutations button { text-align: left; display: flex; align-items: center; gap: 0.65rem; }
+.permutations button strong { font: 1rem/1.4 var(--ifm-font-family-monospace); white-space: nowrap; }
+.permutations button span { font-size: 0.67rem; color: var(--site-muted); }
+.relabelKey { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.65rem; padding: 0.7rem 0; }
+.relabelKey > span { border: 1px solid var(--story-line); padding: 0.2rem 0.6rem; border-radius: 20px; background: var(--story-paper); font: 0.8rem/1.5 var(--ifm-font-family-monospace); }
+.relabelKey span > span { color: var(--story-rose); }
+.relabelCards { display: grid; gap: 0.8rem; }
+.relabelCard { padding: 0.8rem; border: 1px solid var(--story-line); border-radius: 6px; background: var(--story-paper); text-align: center; }
+.relabelCard[data-moved='true'] { border-color: var(--story-rose); }
+.beforeAfter { display: grid; grid-template-columns: minmax(0, 1fr) 2rem minmax(0, 1fr); align-items: center; max-width: 360px; margin: 0 auto; }
+.beforeAfter small { font-size: 0.6rem; color: var(--site-muted); }
+.relabelArrow { color: var(--story-rose); font-size: 1.5rem; }
+.pairingMap { margin: 0.25rem 0; font: 0.72rem/1.6 var(--ifm-font-family-monospace); }
+.movement { font-size: 0.75rem; font-weight: 500; color: var(--story-ink); }
+.relabelCard[data-moved='true'] .movement { color: var(--story-rose); }
+.emptyCollection { padding: 1.7rem; border: 1px dashed var(--story-line); border-radius: 7px; color: var(--site-muted); text-align: center; font-family: var(--site-serif); }
+
+@keyframes found {
+  from { transform: translateY(-8px) rotate(-2deg); opacity: 0.3; }
+  to { transform: translateY(0) rotate(0); opacity: 1; }
+}
+
+@media (min-width: 1100px) {
+  .relabelCards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .beforeAfter { grid-template-columns: 1fr; max-width: 180px; }
+  .relabelArrow { transform: rotate(90deg); line-height: 1; }
+  .pairingMap { font-size: 0.63rem; }
+  .movement { font-size: 0.7rem; }
+}
+
+@media (max-width: 560px) {
+  .openingHeader h3 { font-size: 1.4rem; }
+  .discoveryBench { grid-template-columns: 1fr; gap: 0.6rem; }
+  .collectionShelf { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none; }
+  .foundCard { flex-direction: column; padding: 0.5rem 0.2rem; gap: 0.3rem; text-align: center; }
+  .foundCard .sketch { width: 100%; max-width: 80px; }
+  .foundCard small { font-size: 0.6rem; }
+  .undiscovered { flex-direction: column; gap: 0.4rem; text-align: center; padding: 0.5rem 0.25rem; }
+  .undiscovered small { font-size: 0.6rem; }
+  .permutations { grid-template-columns: 1fr; }
+  .permutations button { padding: 0.6rem 0.8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foundCard { animation: none; }
+  .connection, .peg { transition: none; }
+}

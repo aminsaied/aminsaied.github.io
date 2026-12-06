@@ -1,0 +1,253 @@
+---
+title: "When counting is not enough"
+description: "Three fixed partitions hide two reversed homology classes. A hands-on journey from four points to exact Whitney coefficients and representation stability."
+slug: when-counting-is-not-enough
+authors: [aminsaied]
+tags: [mathematics]
+draft: true
+---
+
+import {
+  WhitneyStory,
+  PairingBuilder,
+  RelabelPairings,
+  HiddenSign,
+  NamedBlocks,
+  CoefficientPieces,
+  GrowingShapes,
+  StorySources,
+} from '@site/src/components/WhitneyStory';
+
+*This is an exploratory effort to build an interactive experience explaining
+the results and ideas [being formalized from my thesis](/blog/formalizing-my-thesis-in-lean).
+It is an experiment in new ways AI tools can engage in exposition and enrich
+human understanding, in the spirit of Terence Tao's
+[Math 2.0](https://terrytao.wordpress.com/2026/10/10/math-2-0/).*
+
+There are three ways to split four points into two pairs. Can you build them?
+
+<!-- truncate -->
+
+<WhitneyStory>
+
+<PairingBuilder />
+
+Swap the labels 1 and 2, and at the same time swap 3 and 4.
+All three pairings stay exactly where they were. Try it on your collection,
+then try a different permutation: a single swap, or a cycle of three points.
+
+<RelabelPairings />
+
+With the double swap, nothing happened.
+
+Or rather: nothing happened to the objects we were counting.
+
+The calculations behind my [composition-factors article](/blog/composition-factors)
+have a second life in the **Whitney homology of the partition lattice**.
+That name can wait. First, I want to put a few small objects on the table
+and let you see what a table of numbers would hide.
+
+Every number below comes from an explicit four-point construction or our
+exact, type-resolved computations through degree 14. The point is not to
+find a pattern and call it a theorem. It is to see what the numbers mean,
+then connect them to results we can prove.
+
+## The endpoint does not tell the whole story
+
+Write `13 | 24` for the partition with blocks $\{1,3\}$ and $\{2,4\}$.
+Start instead with all four points separate. There are two possible first
+merges on the way to this pairing: merge 1 with 3, or merge 2 with 4.
+
+Those two intermediate partitions form its **open interval**. "Open" means
+we have left out the starting partition and the final pairing. Neither
+intermediate partition refines the other, so the interval has two isolated
+vertices and **no edge between them**.
+
+Put a charge of $+1$ on one vertex and $-1$ on the other. The charges
+balance, but they cannot cancel along an edge: there is no edge. This
+difference is a nonzero reduced zero-dimensional homology class. We can
+write it as $a-b$.
+
+Open the cards. Then relabel the four points.
+
+<HiddenSign />
+
+The double swap fixes the first interval's two vertices individually. In
+each of the other two intervals, it exchanges them:
+
+$$
+a-b \longmapsto b-a = -(a-b).
+$$
+
+So the action on the three homology lines has diagonal entries $1,-1,-1$.
+Its **trace**, the sum of those entries, is $-1$. Just counting fixed
+pairings gives $3$.
+
+Both spaces have dimension three. They are nevertheless different
+representations: one remembers only which pairing moves where; the other
+also remembers the sign picked up inside the interval.
+
+This is the first reason to care about composition factors. Dimension says
+how much space we have. Its irreducible pieces say **how symmetry acts on
+that space**.
+
+We have only looked at the two-pair partitions. There are also four
+partitions with block sizes $(3,1)$. Each has three isolated interval
+vertices and two independent balanced differences. Putting all seven
+two-block partitions together gives
+
+$$
+\dim WH_{2,4}=3\cdot 1+4\cdot 2=11,
+\qquad
+WH_{2,4}\cong
+2P_{(3,1)}\oplus P_{(2,2)}\oplus P_{(2,1,1)}.
+$$
+
+Here $P_\lambda$ denotes the irreducible symmetric-group representation
+labeled by the Young diagram $\lambda$. The coefficients $2,1,1$ count
+copies, not dimensions. Their dimensions are $3,2,3$, so the decomposition
+really does give $2\cdot3+2+3=11$.
+
+## What if the blocks had names?
+
+Now give the two blocks name tags, A and B. The pairing `13 | 24` has two
+ordered versions: A can name the first pair or the second.
+
+There are now **two independent operations**. We can relabel the underlying
+points, or exchange the name tags without touching the points. These actions
+commute. Keeping both is the idea behind the **extended Whitney homology**
+of Chapter 6 of my thesis.
+
+Each homology class now has two ordered copies. If $\tau$ exchanges the
+name tags, their sum is unchanged by $\tau$ and their difference is negated.
+Over the rationals, the corresponding projections are
+$(v+\tau v)/2$ and $(v-\tau v)/2$.
+
+Take the pairing you selected above and try both operations.
+
+<NamedBlocks />
+
+Across the three pairings, the six-dimensional extended space splits into
+two three-dimensional sectors. The symmetric sector is $P_{(3,1)}$.
+The antisymmetric sector is $P_{(4)}\oplus P_{(2,2)}$.
+
+That second decomposition is exactly the one we get by merely permuting
+the three pairings. The representation that missed the minus signs in the
+first figure reappears here as the *other* block-action sector.
+
+**The general result:** taking the block-action invariants of extended
+Whitney homology recovers ordinary Whitney homology. This is
+[Lemma 6.2.15 of my thesis](https://hdl.handle.net/1813/64873), not a
+conclusion inferred from this six-dimensional example. The block-type
+formula in Theorem 6.2.19 explains the extended decomposition in terms
+of sign-twisted Lie representations.
+
+## Open up one coefficient
+
+We can now ask a more informative question than "what is the coefficient?"
+We can ask **which kinds of partitions contribute to it**.
+
+At six points and three blocks, take the point-symmetry label $(5,1)$ and
+the block-symmetry label $(2,1)$. Our exact computation gives
+
+$$
+d_{(5,1),(2,1)}=4.
+$$
+
+The aggregate table stores that four. The type-resolved calculation opens
+it up. There are precisely three possible block-size profiles here:
+$(4,1,1)$, $(3,2,1)$, and $(2,2,2)$.
+
+<CoefficientPieces />
+
+The four is **one copy from the first profile, two from the second, and one
+from the third**. Each pictured partition stands for its entire block-type
+contribution, including all relabelings and the homology within its
+intervals. We have not assigned an irreducible copy to a particular
+partition.
+
+This is additional information relative to the aggregate coefficient
+table. It is not a newly discovered formula: the computation evaluates the
+thesis's established block-type formula. Nor do four counters mean four
+dimensions. The point representation has dimension 5, the block
+representation dimension 2, and four copies of their external tensor
+product occupy $4\cdot5\cdot2=40$ dimensions.
+
+## More points, the same pieces?
+
+Return to ordinary Whitney homology. Let $n$ count points and $i$ count
+blocks. Keep the **rank** $r=n-i$ fixed at two. Adding a singleton raises
+both $n$ and $i$ by one, so the rank does not change.
+
+There are only two ways to spend these two merges: make one triple, or
+make two pairs. All other blocks are singletons. The two nonsingleton
+**cores** stay small while the surrounding set grows.
+
+Watch the Young diagrams below. Their first rows grow, so the labels
+initially look different at every degree. Set the first row aside and
+compare the remaining rows instead. Then jump from seven points to fourteen.
+
+<GrowingShapes />
+
+From degree seven through degree fourteen, the six tail labels have
+multiplicities
+
+$$
+2,\;2,\;2,\;1,\;2,\;1.
+$$
+
+The dimensions of the spaces are not constant. They grow from **175** to
+**3,731** over that same interval. It is the multiplicity of each
+consistently padded irreducible label that stays the same.
+
+The last tail to appear is $(3,1)$. At $n=7$ its full diagram is $(3,3,1)$.
+At $n=6$, the proposed padding would be $(2,3,1)$, which is not a partition
+in decreasing order. That earlier label is **not defined**, rather than a
+representation with multiplicity zero.
+
+**The theorem goes further than our data.** Hersh and Reiner prove the
+sharp onset $n=3r+1$ for ordinary Whitney homology at positive fixed rank,
+via its identification with the cohomology of ordered configurations in
+the plane.[^stability] At rank two, this is $n=7$. Our eight computed tables
+from degrees 7 through 14 agree after padding; their seven successive
+comparisons illustrate the theorem but do not prove its infinite tail.
+
+My thesis also proves stability for the extended construction:
+Theorem 6.3.13 establishes finite generation in rank, and Corollary 6.3.14
+gives eventual constancy for each fixed pair of padded irreducible
+labels.[^extended] This is a different statement. We must not apply the
+ordinary $3r+1$ bound to the entire growing extended coefficient matrix.
+
+## A table becomes a collection of objects
+
+We began with three pairings and a misleading count. Looking inside them
+revealed a sign. Naming their blocks exposed a second symmetry. Separating
+block types explained an otherwise opaque coefficient. Finally, adding
+singletons made a stability theorem visible without pretending that the
+spaces themselves had stopped growing.
+
+These constructions and stability results are established mathematics.
+What the revived computation gives us is a reproducible way to put them
+next to each other: **the objects, their actions, the exact coefficients,
+and the statements that explain the pattern**.
+
+For unconstrained exploration, the [Symmetry Lab](/explorations/whitney-homology)
+offers more relabelings and shareable views. For the earlier computational
+story, return to [composition factors and representation stability](/blog/composition-factors).
+
+<StorySources />
+
+</WhitneyStory>
+
+[^stability]: Patricia Hersh and Victor Reiner,
+    [*Representation stability for cohomology of configuration spaces in
+    $\mathbf R^d$*](https://arxiv.org/abs/1505.04196), Theorem 1.1 and
+    Sections 2.3 and 2.5. Published in *IMRN* (2017). Here we use the
+    $d=2$ case and rational coefficients.
+
+[^extended]: [My thesis](https://hdl.handle.net/1813/64873), Chapter 6:
+    Lemma 6.2.15 (block invariants), Theorem 6.2.19 (the type-resolved
+    extended formula), and Theorem 6.3.13 / Corollary 6.3.14 (finite
+    generation and extended stability). These references name results
+    proved in the thesis; this essay does not assert that all their Lean
+    formalizations are complete.

@@ -26,8 +26,9 @@ const blog = readPage('/blog');
 const publications = readPage('/publications');
 const sampleRoute = '/blog/preview/verifiable-rewards';
 const thesisDraftRoute = '/blog/formalizing-my-thesis-in-lean';
+const whitneyStoryRoute = '/blog/when-counting-is-not-enough';
 const retiredThesisRoute = '/blog/preview/formalizing-my-thesis-in-lean';
-const previewRoutes = [sampleRoute, thesisDraftRoute];
+const previewRoutes = [sampleRoute, thesisDraftRoute, whitneyStoryRoute];
 const compositionRoute = '/blog/composition-factors';
 const retiredCompositionRoute = '/blog/preview/composition-factors';
 const leanRoute = '/blog/lean-formal-proofs';
@@ -72,8 +73,8 @@ if (mode === 'production') {
 
 assert.equal(
   (blog.match(/class="post-summary"/g) ?? []).length,
-  mode === 'preview' ? 3 : 2,
-  'The blog must include the thesis draft only in preview mode',
+  mode === 'preview' ? 4 : 2,
+  'The blog must include the thesis and Whitney story drafts only in preview mode',
 );
 for (const html of [home, blog]) {
   assert.equal(
@@ -83,8 +84,8 @@ for (const html of [home, blog]) {
   );
   assert.equal(
     (html.match(/class="post-draft-label"/g) ?? []).length,
-    mode === 'preview' ? 1 : 0,
-    'Preview listings must distinguish the unpublished draft',
+    mode === 'preview' ? 2 : 0,
+    'Preview listings must distinguish both unpublished drafts',
   );
 }
 for (const route of unlistedPosts) {
@@ -466,7 +467,11 @@ if (mode === 'preview') {
 function checkCompositionArticle() {
   const composition = readPage(compositionRoute);
   assert.ok(blog.includes(`href="${compositionRoute}"`), 'The public composition article is absent from the blog');
-  assert.ok(recent.includes(`href="${compositionRoute}"`), 'The public composition article is absent from Recent');
+  assert.equal(
+    recent.includes(`href="${compositionRoute}"`),
+    mode === 'production',
+    'The older composition article falls outside the three newest posts only in preview',
+  );
   assert.equal(noIndex.test(composition), mode === 'preview', 'The public composition article must be indexable');
   assert.doesNotMatch(composition, /announcementBar_|preview-label|Editorial draft/);
   assert.match(composition, /Member of Technical Staff, Microsoft AI/);
