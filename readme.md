@@ -70,6 +70,9 @@ pages and feeds. Docusaurus also rejects broken internal links during the build.
 | Lean proof walkthrough and constraint diagram | `aminsaied/src/components/LeanArticle/` |
 | Preview-only drafts and sample articles | `aminsaied/blog/preview/` |
 | Composition-factor figures and generated data | `aminsaied/src/components/CompositionFactors/` |
+| Standalone Whitney homology playground | `aminsaied/src/pages/explorations/whitney-homology.js`, `aminsaied/src/components/WhitneyLab/` |
+| Partition Quest game and exact rules | `aminsaied/src/pages/play/partition-quest.js`, `aminsaied/src/components/PartitionQuest/` |
+| Compact typed-entry lattice prototype | `aminsaied/src/pages/play/partition-builder.js`, `aminsaied/src/components/PartitionBuilder/` |
 | Blog index layout | `aminsaied/src/theme/BlogListPage/index.js` |
 | Shared blog and recent-post summaries | `aminsaied/src/components/PostSummary/index.js` |
 | Shared typography, colors, and article styles | `aminsaied/src/css/custom.css` |
@@ -184,6 +187,226 @@ timings in the text are attributed to the paper, not to this exporter.
 The article is published at `/blog/composition-factors`, retaining its
 September 1, 2018 date. Its figures and data are checked in both production
 and preview builds.
+
+### Symmetry lab
+
+The standalone experience at `/explorations/whitney-homology` is not a blog post.
+It contains three linked experiments: the signed action on four-point pairings,
+the symmetric and antisymmetric block-swap sectors, and ordinary rank-two
+stability through degree 14. It is available in both build modes; the existing
+articles and navigation are unchanged.
+
+Controls are manual and keyboard-accessible. The URL records the selected
+experiment, permutation, application state, block swap, sector, pairing,
+degree, core, alignment, and interval visibility. Copy link preserves that
+view, while Reset restores the initial settings. Download exports the compact
+fixture, current selection, and source provenance. Without JavaScript, the
+three initial views, explanations, and exact-value table remain readable.
+
+The four-point action is computed from the actual two-vertex open intervals,
+not inferred from dimensions. The 13 KB fixture is extracted from the published
+`composition_factors` payload at commit
+`9b07038363146872a8d8430fe09ff5f3d10655b6`, included in merge `20b00af`.
+It contains the two type-(2,2) sectors, 24 independently checked action traces,
+and ordinary rank-two totals and type contributions at degrees 3 through 14.
+No Sage service or full degree-14 JSONL is loaded in the browser.
+
+To regenerate from an actual Git LFS checkout of the source payload:
+
+```sh
+python3 aminsaied/scripts/generate-whitney-lab.py /path/to/composition_factors/data/whitney-degree14/decompositions.jsonl
+```
+
+The exporter verifies the pinned SHA-256, complete coefficient coverage before
+omitting zeros, exact dimensions, sums over block types, stable padded tables,
+and all 24 four-point characters against the interval action. It reuses the
+existing exporter's symmetric-group character calculation. Invalid padded
+labels and unavailable block types are distinct from multiplicity zero.
+The known ordinary stability bound is not asserted for the extended matrix.
+
+Both build-check commands include `scripts/check-whitney-build.mjs`.
+The isolated model and URL cases are in `scripts/whitney-lab.test.mjs`;
+run them only when requested with
+`node --test aminsaied/scripts/whitney-lab.test.mjs`.
+
+### Partition Quest
+
+The world map at `/play/partition-worlds` organizes the compact games without
+replacing the earlier campaign. World 0, **Piecework**, has four independently
+selectable levels: a five-piece three-point lattice, five missing pieces on
+four points, a merging route collecting at least three stars, and a splitting
+route collecting exactly three. Levels use one diagram and nearby controls.
+Drag pieces with a mouse or touch, or select a piece and activate a gap with
+tap/keyboard. Connections, not arbitrary horizontal order, determine whether
+a tile fits; the three middle nodes of the three-point lattice are interchangeable.
+On narrow screens, four-point nodes use floating inspection labels.
+
+Route moves always traverse one cover edge. Merging joins two whole groups;
+splitting lets the player select any nonempty proper subset of a group, not
+just contiguous numbers in its printed label. Stars are recomputed from the
+current route, so undo cannot accumulate extra points. Undo is free, restarts
+require confirmation, earned clears survive replay, and every level stays
+selectable. Level links use `?level=first-pieces`, `broken-branches`, `star-trail`,
+or `break-trail`. World 0 saves each move history and earned clears separately
+under `partition-worlds-v1`; reload validates moves by replaying them.
+Invalid or inaccessible saves show an error and are not overwritten without
+explicit recovery. World 1 links to the existing builder and leaves
+`partition-builder-v1` untouched.
+
+Worlds 2 through 4 add nine playable levels. World 2, **Orbit garden**, has a three-pairing orbit, a
+four-cycle orbit of pair-plus-singletons, and a route-transport puzzle whose
+final permutation fixes the partition but moves its chain. Relabeling animates every node of the four-point
+lattice. Players select or deselect any nodes, then submit the complete orbit.
+Checks do not automatically keep correct guesses or reveal individual answers;
+selecting every node cannot win. Touch inspection labels stay beside the selected node.
+World 3, **Two-sided machinery**, introduces numbered block docks, combined
+point/dock deliveries, and programming two lanes with opposite switch orders.
+Only the actual point and block-slot actions are used, not arbitrary
+permutations of all the ordered copies.
+
+World 4, **Echo chambers**, removes the global endpoints of the interval below
+`12|34`, builds a nonzero balanced signal on its two isolated vertices, finds a
+point permutation fixing the partition while reversing that signal, and tunes
+the sum and difference of two ordered copies. These are actual reduced
+degree-zero cycles; there are no edges or higher boundaries in this open
+interval. A block-slot swap permutes copies without introducing an additional
+internal-cycle sign. The example is the two-pair contribution, not the entire
+Whitney module. Charge totals are displayed as totals, avoiding a choice of
+augmentation-sign convention. The zero vector cannot clear either signal puzzle.
+
+These nine levels have free undo, a replay button after clearing, restart confirmation
+and progressive hints: the first click gives a conceptual clue, the second gives
+an explicit solution. Move feedback explains unchanged routes, mismatched deliveries
+and signal experiments without automatically disclosing the answer. A compact
+**Thesis thread** dialog links the companion chapter. The examples follow
+original thesis Chapter 6, Section 6.1 and Definition 6.2.6, with the
+block-invariant comparison in Lemma 6.2.15. The set-level commuting actions
+become a bimodule only after linearization; the signal world supplies actual
+homology copies. The companion sources are:
+`https://aminsaied.github.io/thesis-lean/Extended-Whitney-homology/The-partition-lattice/`
+and `https://aminsaied.github.io/thesis-lean/Extended-Whitney-homology/Ordered-partitions-and-bimodules/`.
+World 5, **Shifting mazes**, adds five levels, bringing the map to **six worlds,
+18 levels plus three builder boards**. `first-breach` introduces a three-point
+walk-shift-walk escape; `wrong-turn` offers a four-point maze needing both symbol
+switches; `eight-steps` requires an eight-move detour, including walking back up.
+`other-side` introduces two ordered copies of the closed interval below `12|34`;
+`two-keys` requires both the symbol and block-slot actions in four moves.
+Walls and exits stay fixed while the nodes, edges and player animate to their
+permutation images. Walking uses an unblocked cover edge in either direction.
+Each successful walk or useful switch costs one move; a switch fixing the
+player is explained and costs nothing. Exhausted budgets still allow free undo
+and confirmed restart. Hints first offer a concept, then a shortest next step
+from the current position, warning when the remaining budget cannot suffice.
+On narrow four-point boards, hover, focus or tap nodes for floating labels.
+
+The ordered rooms are actual interval copies, not a global block permutation
+across ranks of the ordinary lattice. The symbol switch exchanges 1 with 3 and
+2 with 4; the block switch exchanges the ordered endpoint's slots. The actions
+commute, and both are necessary in the final maze. Walls are game obstacles,
+not extra homology relations. The **Rules** dialog explains this connection.
+Production output checks verify each maze's minimum distance, gate necessity,
+and preservation of cover edges. Regression cases are in
+`scripts/partition-maze.test.mjs`; run them only when explicitly requested.
+
+Save schema 4 keeps the `partition-worlds-v1` key and migrates schemas 1 through 3,
+initializing the five maze histories without changing earlier worlds.
+Original histories and earned clears are preserved. Previously solved orbit
+selections from schema 2 receive a successful check action so they remain solved; partial
+selections remain partial. Loading replays all action histories.
+New mathematical regression cases are in `scripts/partition-symmetry-worlds.test.mjs`;
+run them only when explicitly requested.
+
+The production/preview output checks include the world map and reciprocal
+builder link. Model regression cases live in `scripts/partition-worlds.test.mjs`;
+run them only when requested with
+`node --test aminsaied/scripts/partition-worlds.test.mjs`.
+
+The compact prototype at `/play/partition-builder` is a separate, single-screen
+lattice-building game. Type a partition such as `1|23` and press Enter: its node
+appears in the figure, together with single-merge edges to already discovered
+nodes. Start with three points (five partitions, six edges), then switch to
+four (15 partitions, 31 edges) or five (52 partitions, 160 edges).
+The five-point board starts with 49 partitions already placed, leaving one
+random gap in each of the two-, three- and four-group rows. Gaps are never
+adjacent, so every immediate neighbor is already filled. Hovering, tapping or
+focusing a gap highlights its incident edges and floats each neighboring value
+beside its node, with a thin leader line when a label needs to move to avoid
+overlap. There is no popup panel, and the missing answer stays hidden.
+Clicking pins the clues while typing; placing a partition, clicking the graph
+background or pressing Escape dismisses them. Missing neighbors on older saves
+or the smaller boards stay hidden as `?`. Filled five-point dots still show
+their own labels.
+The denser ranks wrap within their group-count bands to keep the whole board on
+screen. Equivalent reorderings count only once.
+The diagram places singletons at the top and the one-block partition at the
+bottom, so merging flows down the screen.
+
+The prototype has no campaign, separate explanation panels, manual edge wiring,
+or site footer. Input errors and duplicate entries get inline feedback; the
+separator button supports mobile numeric keyboards. The die button fills
+exactly one randomly chosen missing partition on any board, and is disabled
+when the board is complete. It leaves any partially typed entry intact.
+All three boards save locally under `partition-builder-v1`, independently of
+the older game. Schema-1 saves migrate to schema 2 without changing existing
+three/four-point progress. The five-point starting subset is picked only on
+first opening that board, or after a confirmed restart; switching boards and
+reloading preserve it. Restarting leaves the other boards alone, and five-point
+restarts leave three random, nonadjacent gaps in different rows. Invalid saved progress is
+preserved until an explicit fresh start.
+Parser and save cases are in `scripts/partition-builder.test.mjs` (run only when
+requested); the existing partition build checker covers its rendered entry.
+
+`/play/partition-quest` is the beginner-facing game linked from the symmetry
+lab. Eight levels are playable. Chapter one introduces a target grouping,
+two different merge routes, and a complete chain of single-merge checkpoints.
+Chapter two adds five harder missions:
+
+1. Reconstruct the open interval below `abc | de` on five letters: discover
+   all eight intermediate groupings and connect their nine inner cover edges.
+2. Relabel the full four-letter lattice to transport a whole route, then find
+   a stabilizer element that fixes a partition but changes its intermediate
+   checkpoint.
+3. Match both a prescribed letter permutation and an ordering of two blocks,
+   using separate point and block-slot controls.
+4. Predict and compare commuting point/slot actions with noncommuting point
+   permutations, one operation at a time.
+5. Build a nonzero reduced zero-cycle on two isolated interval vertices,
+   find a point permutation reversing it, and identify the block-symmetric
+   and block-antisymmetric signs.
+
+The "Start chapter two" control bypasses the tutorial without claiming its
+levels were completed. Later chapter-two levels unlock in order. The existing
+lab remains a separate sandbox for decomposition and stability data.
+
+The board supports clicking/tapping two groups, native mouse drag-and-drop,
+keyboard activation, hints, retry, and undo. The map is the exact four-point
+partition lattice: 15 vertices, with rank sizes 1, 6, 7, 1 and 31 cover edges.
+Reaching the same grouping through a second route does not create another
+vertex. Visited-grouping counts stay distinct from revealing the full map.
+The map is a Hasse diagram, not automatically an order complex. The last
+level explicitly uses the two-isolated-vertex order complex below a two-pair
+partition; there are no edges or nonzero boundaries. It does not interpret
+Hasse-diagram loops as homology.
+
+`lattice.mjs` owns exact four/five-point partitions, refinement and covers.
+`chapter.mjs` owns the later puzzles, permutation and ordered-copy actions,
+cycle transport and checkpoint validation. `model.mjs` owns progression and
+save validation. The left S4 action permutes letters; the right S2 action
+reorders positions in the two-block layer, not ranks of the whole lattice.
+The signed example isolates type (2,2), with three one-dimensional ordinary
+summands and six dimensions when block orders are remembered.
+
+Progress uses schema version 2 under the existing browser-local key
+`partition-quest-v1`; original version-1 saves migrate without losing tutorial
+progress. There is no account or server. Load/save failures are shown explicitly. Invalid saved progress
+is preserved until the player chooses to start a new game; replaying a level
+does not erase earned progress. No-JavaScript visitors get a static explanation
+rather than a claim that the game is playable.
+
+Production and preview checks include `scripts/check-partition-quest-build.mjs`.
+The isolated rules and recovery cases are in `scripts/partition-quest.test.mjs`
+and `scripts/partition-quest-chapter.test.mjs`; run only when requested with
+`node --test aminsaied/scripts/partition-quest*.test.mjs`.
 
 ## Staging and deployment
 
