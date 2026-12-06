@@ -95,7 +95,7 @@ const config = {
     ({
       colorMode: {
         defaultMode: 'light',
-        respectPrefersColorScheme: true,
+        respectPrefersColorScheme: false,
       },
       navbar: {
         title: 'Amin Saied',

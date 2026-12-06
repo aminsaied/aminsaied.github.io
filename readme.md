@@ -6,6 +6,9 @@ an introduction, the three most recent blog posts, and pointers to the other
 sections; the full career timeline is at `/experience`, with team or institution
 headings and job titles below. The website project is in `aminsaied/`.
 
+The site starts in light mode regardless of the device setting. Visitors can
+switch to dark mode in the navbar, and their choice is remembered.
+
 ## Local setup
 
 Use Node 22 (see `.nvmrc`) and Yarn Classic 1.22.22. The package supports Node
