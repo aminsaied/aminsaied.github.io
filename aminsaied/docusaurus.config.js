@@ -103,7 +103,6 @@ const config = {
           {to: '/', label: 'Home', position: 'right', activeBaseRegex: '^/$'},
           {to: '/blog', label: 'Blog', position: 'right'},
           {to: '/publications', label: 'Publications', position: 'right'},
-          {to: '/experience', label: 'CV', position: 'right'},
         ],
       },
       prism: {

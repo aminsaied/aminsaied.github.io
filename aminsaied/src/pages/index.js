@@ -24,7 +24,7 @@ export default function Home() {
               I enjoy using Lean to build scalable, verifiable RL datasets.
               Before machine learning, I was a mathematician.
             </p>
-            <div className={styles.socials} aria-label="Elsewhere on the web">
+            <div className={styles.socials} role="group" aria-label="Profile links">
               <a href="https://github.com/aminsaied">
                 GitHub <span aria-hidden="true">&#8599;</span>
               </a>
@@ -34,6 +34,7 @@ export default function Home() {
               <a href="https://scholar.google.com/citations?user=XuR_6iUAAAAJ">
                 Google Scholar <span aria-hidden="true">&#8599;</span>
               </a>
+              <Link to="/experience">CV</Link>
             </div>
           </div>
           <figure className={styles.portrait}>
