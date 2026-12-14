@@ -113,8 +113,8 @@ for (const html of [home, experience, blog, publications]) {
   assert.deepEqual(
     [...navbar.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>([^<]+)<\/a>/g)]
       .map(([, href, label]) => [label, href]),
-    [['Home', '/'], ['Blog', '/blog'], ['Publications', '/publications'], ['CV', '/experience']],
-    'The main navigation must link to Home, Blog, Publications, and CV in that order',
+    [['Home', '/'], ['Blog', '/blog'], ['Publications', '/publications']],
+    'The main navigation must link only to Home, Blog, and Publications in that order',
   );
   assert.doesNotMatch(html, /href="\/docs\//, 'Retired documentation is still linked');
   assert.doesNotMatch(
@@ -141,6 +141,11 @@ for (const html of [home, publications]) {
     'The Google Scholar profile link is missing',
   );
 }
+assert.match(
+  home,
+  />Google Scholar\s*(?:<span\b[^>]*>[^<]*<\/span>\s*)?<\/a>\s*<a\b[^>]*href="\/experience"[^>]*>CV<\/a>/,
+  'A plain CV link must immediately follow Google Scholar on the homepage',
+);
 
 const publicationFilters = publications.match(
   /<div\b[^>]*role="group"[^>]*aria-label="Filter publications by topic"[\s\S]*?<\/div>/,

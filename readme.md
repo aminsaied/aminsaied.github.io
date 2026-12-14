@@ -3,7 +3,8 @@
 A personal website built with Docusaurus 3, React, and Markdown/MDX. The site
 has four sections: Home, Blog, Publications, and CV. Each starts with its
 title. Only the homepage has an introduction, followed by up to three recent
-blog posts. The CV keeps its `/experience` URL and lists roles by team or
+blog posts. The CV (`/experience`) is linked after Google Scholar under the
+homepage bio rather than from the navbar. It lists roles by team or
 institution, with job titles below. The website project is in `aminsaied/`.
 
 The site starts in light mode regardless of the device setting. Visitors can
