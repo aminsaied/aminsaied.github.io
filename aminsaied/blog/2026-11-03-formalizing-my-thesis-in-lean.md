@@ -27,6 +27,11 @@ mathematicians. I see this project as a way to explore some of those ideas.
 
 This post will focus on the first question - the formalization effort.
 
+To give a sense of scale, the December 10, 2026 snapshot of the
+[Lean library][lean-library] spans **688 modules** under `ThesisLean`,
+excluding Mathlib and other dependencies. The [textbook][book] has
+**nine chapters**, including an appendix on what's been formalized.
+
 The mathematical theme is representation stability: families of objects change size, while the multiplicities of their building blocks can eventually settle down.
 
 For a quick introduction to Lean, see my
@@ -98,10 +103,16 @@ the embedded view does not load.
 
 </BlueprintFigure>
 
-The graph's nodes range from imported foundations to supporting lemmas and main
-theorem targets, so counting green nodes would give a misleading measure of
-how much of the thesis is complete. The hypotheses in the linked statements
-remain important.
+The December 10 snapshot had **285 nodes** connected by **490 dependency
+arrows**. The **236 green-bordered project nodes** linked to **638 distinct
+Lean declarations**. Of the remaining nodes, 6 came from Mathlib, 40 were
+marked "not ready", and 3 represented exposition, code and figures for the
+decomposition puzzle.
+
+I wouldn't read those counts as a percentage of the thesis completed. A
+supporting lemma and a main theorem each get one node. And as the
+[blueprint guide][blueprint-guide] explains, I can formalize an abstract
+interface before I've built the concrete example I want to use it for.
 
 ## The textbook
 
@@ -276,13 +287,137 @@ constructions used throughout the thesis.
 
 ## What the public formalization checks
 
-The [published status chapter][status] distinguishes a checked statement from the additional identifications an application may require. For example, the book constructs the skeletal finite-set categories, their inclusion, and the principal free FI-module with its universal property. The live textbook and blueprint are the places to check the precise hypotheses and follow later developments.
+We can use the [status appendix][status] and the [Lean library][lean-library]
+to see how far the formalization gets with the three results above.
 
-That also brings me back to the second motivation. As this formalized
-mathematical library grows, I want to explore how it can support new research.
-Its definitions, constructions, and compatibility theorems should provide
-concrete starting points for trying variations and connecting results.
-Understanding what that makes possible is the next question.
+For extended Whitney homology, fix a positive rank and a pair of partitions.
+Over a characteristic-zero field, Lean proves that [the corresponding
+multiplicity is eventually constant][whitney-multiplicities] in the sum of
+interval top homologies. The threshold can depend on the rank and both
+partitions.
+
+For ordinary Whitney homology, Lean proves the [generation bound of $2r$][whitney-generation]
+over **any** field. That's a bound on the degrees needed to generate the
+FI-module, not the point at which the representations become stable.
+
+The [comparison with the free Lie algebra][whitney-lie] is a case where the
+code is ahead of the textbook. The book describes the proof for $n\geq 3$.
+When $n=2$, removing the top and bottom partitions leaves an empty interval.
+Handling that case separately gives the sign-twisted isomorphism in Lean
+for every $n\geq 2$ over a characteristic-zero field.
+
+## What I got back from formalizing the thesis
+
+One question kept coming up as I worked through the proofs: **what does
+fixing the rank actually control?** In two places I'd assumed it controlled
+more than it does. In the Whitney homology calculation it gave me more
+than I'd asked for.
+
+The examples below include work in my development branch that hasn't yet
+made it into the published textbook.
+
+### Which diagonals?
+
+Think of a PD-module as an array of representations $W_{i,n}$. A PD map
+adds the same number of elements to both sets, so it stays on one diagonal
+of the array, of rank $r=n-i$.
+
+In [Chapter 5][pd-source] I required finite generation on each **nonnegative**
+rank, then stated a stability theorem for **every integer** rank. What
+could possibly go wrong on the other side of the diagonal?
+
+Here's a [counterexample in Lean][negative-rank]. Put a copy of $\mathbb Q$
+with the trivial action at $(n+1,n)$ when $n$ is even, and zero everywhere
+else. Make every map that increases the size act by zero. On every
+nonnegative rank there's nothing to generate. On rank $-1$ the multiplicity
+of the trivial representation goes $1,0,1,0,\ldots$ forever.
+
+The [proof works on either side][signed-rank] once I assume finite
+generation on the diagonal I'm asking about. There's just no way for a
+generator on one diagonal to reach another.
+
+### What if a slot is empty?
+
+In [Theorem 5.6.4][thesis-species] I wanted to generalize an argument about
+the free Lie algebra to a species $M$. For this example, think of distributing
+$n$ labelled inputs among $i$ slots. A slot with $j$ inputs carries a
+structure from $M(j)$. I assumed $M(1)=K$, so there's a standard way to
+add a new slot with one new input.
+
+My proof strips away all the one-input slots and argues that every remaining
+slot uses at least two inputs. But what ruled out **zero** inputs?
+
+Take $M(0)=M(1)=M(2)=\mathbb Q$ with trivial actions and zero in all other
+arities. Here are three lists of slot sizes, all of rank one:
+
+$$
+(2),\qquad (0,2,2),\qquad (0,0,2,2,2).
+$$
+
+Adding an empty slot and a double slot increases both $i$ and $n$ by two.
+I can keep doing this forever. The PD maps only add singletons, so they
+can never change the number of empty slots. No finite list of generators
+can reach all these examples.
+
+The formalization gives an exact count in this model. Take the rational
+vector space with these assignments as a basis. At $(i,n)=(2q+1,2q+2)$,
+if $a$ slots are empty, then $a+1$ are double and the remaining $2q-2a$
+are single. So there's one orbit under relabelling the inputs and slots
+for each $a$ from $0$ to $q$. Summing the basis vectors in each orbit
+gives a basis of the invariant space. The multiplicity of the trivial
+representation is **exactly $q+1$**.
+
+The missing assumption in the counting argument is that $M$ is *reduced*:
+$M(0)=0$. The free Lie algebra already has this property, and the
+[stability theorem I wanted for it][lie-stability] is proved in Lean.
+
+### Can we drop "eventually"?
+
+For ordinary Whitney homology, the slots are blocks of a partition, so
+they really are nonempty. Remove the singletons. A block of size $j\geq 2$
+contributes $j-1$ to the rank and uses at most $2(j-1)$ points. That's
+where the [bound of $2r$][whitney-cores] comes from.
+
+What does this tell us about the character, the trace of a permutation
+$\sigma$ acting on homology? Write $X_j(\sigma)$ for the number of
+$j$-cycles of $\sigma$. At rank one the only thing left is a pair. The
+character counts the pairs that $\sigma$ preserves: either two fixed
+points or a single two-cycle. So it's
+
+$$
+P_1(\sigma)=\binom{X_1(\sigma)}{2}+X_2(\sigma).
+$$
+
+This works even on one point. There are no pairs, and the formula gives
+zero. The same idea works in higher rank. The points left after removing
+singletons have to be a union of cycles of $\sigma$ to contribute to the
+trace. Choosing $a_j$ cycles of length $j$ gives a factor
+$\binom{X_j}{a_j}$. If there aren't enough cycles, the term vanishes all
+by itself.
+
+The general FI theorem promises a character polynomial for sufficiently
+large $n$. In the Lean development, for each positive rank $r$ we get one
+polynomial for ordinary Whitney homology over $\mathbb Q$ that works for
+**every $n$**. Its weighted degree is exactly $2r$, counting $X_j$ with
+weight $j$. The only way to use all $2r$ points is to have $r$ pairs.
+
+### Another name for PD
+
+The connection I'm most curious about came from looking again at the maps
+in PD. Draw the two sets on opposite sides of a wall. Draw a strand from
+each old point to its image, then join each new point on the left to its
+matched partner on the right. That's a diagram in the **upward walled
+Brauer category**.
+
+You can read the PD map straight back off the diagram. The strands give
+the two injections, the new pairs give the bijection of complements, and
+stacking diagrams gives composition. Compare [the definition of PD][pd]
+with [Geoffrey Powell's Definition 5.5][walled-brauer].
+
+That brings me back to my second motivation. We've seen how to generate
+extended Whitney homology by adding singletons. Can we use the Koszul
+complexes in the walled Brauer literature to describe the relations
+among those generators?
 
 ## Resources
 
@@ -294,8 +429,21 @@ Understanding what that makes possible is the next question.
 
 [thesis-pdf]: https://ecommons.cornell.edu/server/api/core/bitstreams/c749bfe3-9841-4770-988b-96aff34fa987/content
 [book]: https://aminsaied.github.io/thesis-lean/
+[lean-library]: https://aminsaied.github.io/thesis-lean/docs/
 [blueprint]: https://aminsaied.github.io/thesis-lean/blueprint/dep_graph_document.html
-[status]: https://aminsaied.github.io/thesis-lean/Formalization-status/#formalization-status
+[blueprint-guide]: https://aminsaied.github.io/thesis-lean/blueprint/sect0001.html
+[status]: https://aminsaied.github.io/thesis-lean/Formalization-status/Checked-now/#checked-now
+[whitney-multiplicities]: https://aminsaied.github.io/thesis-lean/Extended-Whitney-homology/From-all-degrees-to-top-homology/#whitney-top-multiplicity
+[whitney-generation]: https://aminsaied.github.io/thesis-lean/Extended-Whitney-homology/The-ordinary-FI-module/#whitney-ordinary-fi
+[whitney-lie]: https://aminsaied.github.io/thesis-lean/docs/ThesisLean/Whitney/PartitionLowArityLie.html#ThesisLean.Whitney.PartitionLowArityLie.positiveRankHomologySignLieIso
+[pd-source]: https://aminsaied.github.io/thesis-lean/PD-modules-and-two-dimensional-stability/Summary-and-source-guide/#pd-source-guide
+[negative-rank]: https://aminsaied.github.io/thesis-lean/docs/ThesisLean/PD/NegativeRankCounterexample.html
+[signed-rank]: https://aminsaied.github.io/thesis-lean/PD-modules-and-two-dimensional-stability/The-PD-stability-theorem/#pd-integer-rank-stability
+[thesis-species]: https://ecommons.cornell.edu/server/api/core/bitstreams/c749bfe3-9841-4770-988b-96aff34fa987/content#page=138
+[lie-stability]: https://aminsaied.github.io/thesis-lean/docs/ThesisLean/RepresentationTheory/Schur/LieCoefficientStability.html
+[whitney-cores]: https://aminsaied.github.io/thesis-lean/Extended-Whitney-homology/Finite-covers-on-a-fixed-rank/#whitney-rank-covers
+[pd]: https://aminsaied.github.io/thesis-lean/PD-modules-and-two-dimensional-stability/
+[walled-brauer]: https://arxiv.org/html/2512.20274v1#S5.Thmthm5
 [leanblueprint]: https://github.com/PatrickMassot/leanblueprint
 [tao-blueprint]: https://terrytao.wordpress.com/2023/11/18/formalizing-the-proof-of-pfr-in-lean4-using-blueprint-a-short-tour/
 [tao-math-2]: https://terrytao.wordpress.com/2026/10/10/math-2-0/
