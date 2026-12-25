@@ -67,6 +67,7 @@ if (mode === 'production') {
     const content = readFileSync(file, 'utf8');
     assert.ok(!content.includes(thesisDraftRoute), `The draft route leaked into ${file}`);
     assert.ok(!content.includes('data-thesis-figure'), `The draft widgets leaked into ${file}`);
+    assert.ok(!content.includes('Plan the next proof and exposition handoffs'), `The draft board cards leaked into ${file}`);
   }
 }
 
@@ -402,7 +403,7 @@ if (mode === 'preview') {
   );
   assert.deepEqual(
     [...thesis.matchAll(/data-thesis-figure="([^"]+)"/g)].map(([, kind]) => kind),
-    ['blueprint', 'textbook'],
+    ['blueprint', 'textbook', 'project-board'],
     'The thesis figures must appear in narrative order',
   );
   for (const [kind, label] of [['blueprint', 'blueprint'], ['textbook', 'reader']]) {
@@ -461,6 +462,20 @@ if (mode === 'preview') {
     /A few things to try|Use the table of contents|recorded types and proof states/,
     'The reading pointers must no longer be repeated outside the info box',
   );
+  const projectBoard = thesis.match(/<figure\b[^>]*data-thesis-figure="project-board"[\s\S]*?<\/figure>/)?.[0];
+  assert.ok(projectBoard, 'The example project must render on the server');
+  assert.match(projectBoard, /Fictional tasks and progress/);
+  assert.match(projectBoard, /data-project-view="all"/);
+  assert.match(projectBoard, /data-project-layout="board"/);
+  assert.deepEqual(
+    [...projectBoard.matchAll(/data-project-column="([^"]+)"/g)].map(([, column]) => column),
+    ['todo', 'in-progress', 'done'],
+  );
+  assert.equal((projectBoard.match(/data-example-issue="/g) ?? []).length, 12, 'All twelve example cards must be readable before hydration');
+  assert.equal((projectBoard.match(/data-project-tab="/g) ?? []).length, 8, 'The example project needs its saved views');
+  assert.match(projectBoard, /aria-label="Project layout"/);
+  assert.match(projectBoard, /<dialog\b[^>]*aria-labelledby=/);
+  assert.doesNotMatch(projectBoard, /https?:\/\//, 'The fictional project must not link to private data');
 }
 
 function checkCompositionArticle() {

@@ -38,6 +38,13 @@ of the development server's listings.
 
 The unpublished thesis article opens at `/blog/formalizing-my-thesis-in-lean`. Its blueprint and textbook figures embed public pages and have direct-link alternatives. Each expands independently. The textbook keeps its navigation and proof state; resizing the blueprint reloads its graph. Keep `draft: true` until the author approves publication.
 
+In preview, `/blog/formalizing-my-thesis-in-lean#mock-project-board` opens
+the GitHub-style project board. Its twelve fictional issues come from
+`aminsaied/src/components/ThesisArticle/projectBoardData.mjs`.
+Saved views, label filters, text search, and the board and table layouts
+use the same cards. Open the blocked FI reading unit to follow its dependencies.
+The example makes no GitHub requests and does not report real project status.
+
 ## Build and check
 
 Run these commands from the repository root:
@@ -73,7 +80,7 @@ pages and feeds. Docusaurus also rejects broken internal links during the build.
 | Selected publications | `aminsaied/src/pages/publications.mdx` |
 | Blog posts | `aminsaied/blog/` |
 | Lean proof walkthrough and constraint diagram | `aminsaied/src/components/LeanArticle/` |
-| Thesis draft and its live blueprint/textbook figures | `aminsaied/blog/2026-11-03-formalizing-my-thesis-in-lean.md`, `aminsaied/src/components/ThesisArticle/` |
+| Thesis draft, blueprint, textbook reader, and example project board | `aminsaied/blog/2026-11-03-formalizing-my-thesis-in-lean.md`, `aminsaied/src/components/ThesisArticle/` |
 | Unlisted preview samples | `aminsaied/blog/preview/` |
 | Composition-factor figures and generated data | `aminsaied/src/components/CompositionFactors/` |
 | Blog index layout | `aminsaied/src/theme/BlogListPage/index.js` |

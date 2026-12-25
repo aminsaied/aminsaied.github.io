@@ -3,6 +3,8 @@ import {FigureWidthToggle, useFigureExpansion} from './FigureExpansion';
 import FigureIcon from './FigureIcon';
 import styles from './styles.module.css';
 
+export {default as ProjectBoardFigure} from './ProjectBoard';
+
 const blueprintUrl = 'https://aminsaied.github.io/thesis-lean/blueprint/dep_graph_document.html';
 
 export function BlueprintFigure({children}) {

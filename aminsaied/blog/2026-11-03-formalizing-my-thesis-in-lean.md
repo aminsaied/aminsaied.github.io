@@ -11,7 +11,7 @@ tags:
 draft: true
 ---
 
-import {BlueprintFigure, TextbookFigure} from '@site/src/components/ThesisArticle';
+import {BlueprintFigure, ProjectBoardFigure, TextbookFigure} from '@site/src/components/ThesisArticle';
 
 I've been working on formalizing my doctoral thesis in Lean. There were two
 motivating questions I wanted to explore through this project.
@@ -167,6 +167,41 @@ and blockers, and keep ownership clear. They track deliveries and review
 findings, maintain the project board, and coordinate the next steps toward
 integration and publication.
 
+## Coordinating through GitHub
+
+I've been impressed by how well ordinary GitHub issues and a project board
+support this collaboration. I can open an issue and follow a piece of
+mathematics through development, review, and integration, including the
+problems encountered along the way. The agents leave a record that the next
+worker can pick up and that I can inspect myself.
+
+Each issue describes a bounded deliverable: a theorem, an explanation, a
+review, or a specific integration step. It records the source statement,
+assumptions, dependencies, and acceptance criteria. For a mathematical task,
+the coefficient hypotheses and the precise objects being constructed belong
+in that description. This gives the developer and reviewer a common account
+of what the result should say.
+
+Here is a small mock project you can explore. Switch views, click labels to
+filter the work, or open an issue to read its handoffs. Try following the
+blocked FI reading unit back through its integration task to the proof
+awaiting review.
+
+<ProjectBoardFigure id="mock-project-board">
+
+Twelve fictional issues illustrate the workflow. The saved views, board, and
+table all use the same tasks. Open an issue to see its ownership, acceptance
+criteria, discussion, and links to the work it depends on. Everything in this
+example stays in your browser.
+
+</ProjectBoardFigure>
+
+The different roles can then collaborate on the same piece of mathematics:
+a developer builds a proof, a reviewer checks it against the thesis, and an
+editor incorporates it into the textbook. I can follow their discussions,
+set priorities and review important decisions, while the agents handle much
+of the day-to-day coordination.
+
 ## Building the prerequisites
 
 ### Symmetric-group representations
@@ -199,6 +234,21 @@ theorem can be applied to a concrete family.
 
 This is one reason the setup takes substantial work: the definitions carry
 much of the mathematical content that a short theorem statement relies on.
+
+Two results of [Church, Ellenberg and Farb][cef] illustrate what finite
+generation gives an FI-module over a field $K$ of characteristic zero.
+
+**Noetherian property.** If $U\subseteq V$ is a sub-FI-module and $V$ is
+finitely generated, then $U$ is finitely generated. This lets finite
+generation pass to kernels.
+
+**Eventual polynomial dimension.** If $V$ is finitely generated in degrees
+at most $d$, then there are $P\in\mathbb{Q}[X]$ of degree at most $d$ and
+an integer $N$ such that
+
+$$
+\dim_K V_n=P(n)\qquad(n\geq N).
+$$
 
 ### Equivariant homology
 
@@ -429,6 +479,7 @@ among those generators?
 
 [thesis-pdf]: https://ecommons.cornell.edu/server/api/core/bitstreams/c749bfe3-9841-4770-988b-96aff34fa987/content
 [book]: https://aminsaied.github.io/thesis-lean/
+[cef]: https://arxiv.org/html/1204.4533v4
 [lean-library]: https://aminsaied.github.io/thesis-lean/docs/
 [blueprint]: https://aminsaied.github.io/thesis-lean/blueprint/dep_graph_document.html
 [blueprint-guide]: https://aminsaied.github.io/thesis-lean/blueprint/sect0001.html
