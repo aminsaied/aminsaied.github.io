@@ -400,12 +400,149 @@ if (mode === 'preview') {
     /<time\b[^>]*datetime="2026-11-17[^"]*"[^>]*>November 17, 2026<\/time>/,
     'The article must display the updated post date',
   );
+  const introductoryMilestones = thesis.match(
+    /<p>This post will focus on the first question - the formalization effort\.<\/p>\s*<p>Here are some of the key results formalized[\s\S]*?depend on\.\s+The mathematical theme is rooted in[\s\S]*?<\/p>\s*(<ul>[\s\S]*?<\/ul>)\s*<p>Formalizing these results and the background/,
+  )?.[1];
+  assert.ok(
+    introductoryMilestones,
+    'The milestone list must follow the combined results-and-stability paragraph and precede the lessons learned',
+  );
+  assert.equal(
+    (introductoryMilestones.match(/<li\b/g) ?? []).length,
+    4,
+    'The introduction must retain the Whitney/PD milestone and add the new group-cohomology work',
+  );
+  assert.match(introductoryMilestones, /positive-rank extended Whitney homology/);
+  assert.match(introductoryMilestones, /geometric identification\s+remains to be formalized/);
+  assert.doesNotMatch(
+    introductoryMilestones,
+    /Schur-functor|standard-tableau/,
+    'Detailed constructions belong in the theorem overview rather than the introduction',
+  );
+  for (const [id, references] of [
+    ['whitney-literature', [
+      'https://arxiv.org/html/1505.04196v3',
+      'https://doi.org/10.1016/0097-3165(82)90017-6',
+    ]],
+    ['fi-literature', ['https://arxiv.org/html/1204.4533v4']],
+  ]) {
+    assert.match(
+      introductoryMilestones,
+      new RegExp(`href="#[^"]*${id}[^"]*"[^>]*data-footnote-ref`),
+      `The introduction must link to its ${id} footnote`,
+    );
+    const citation = thesis.match(
+      new RegExp(`<li\\b[^>]*\\bid="[^"]*${id}[^"]*"[^>]*>[\\s\\S]*?<\\/li>`),
+    )?.[0];
+    assert.ok(citation, `The ${id} footnote is missing`);
+    for (const href of references) {
+      assert.ok(citation.includes(`href="${href}"`), `A footnote citation is missing: ${href}`);
+    }
+    assert.doesNotMatch(citation, /katex-error/, 'Math in citation footnotes must parse successfully');
+  }
+  const formalizedResults = thesis.match(
+    /<h2\b[^>]*\bid="what-has-been-formalized"[\s\S]*?(?=<h2\b|$)/,
+  )?.[0];
+  assert.ok(formalizedResults, 'The thesis draft needs its formalized-results section');
+  assert.match(
+    formalizedResults,
+    /Here(?:'|&#x27;)s a quick overview of some of the main results that have been formalized\s+as part of the work so far\./,
+  );
+  assert.equal(
+    (formalizedResults.match(/class="katex-display"/g) ?? []).length,
+    12,
+    'The updated theorem overview must retain its twelve displayed formulas',
+  );
+  assert.doesNotMatch(formalizedResults, /katex-error/, 'The theorem formulas must parse successfully');
+  assert.doesNotMatch(
+    formalizedResults,
+    /<h3\b|Throughout this section|This overview includes accepted|normalized natural-rank form|Explicitly,|Theorem \d/,
+    'The overview must use paragraph labels and omit the removed setup and expanded FI statement',
+  );
+  for (const label of [
+    'PD-modules and representation stability.',
+    'FI-modules: finite generation and stability.',
+    'Spectral sequences and their invariants.',
+    'Specht modules, branching and Pieri.',
+    'Whitney homology and the free-Lie correspondence.',
+    'Free-group cohomology and algebraic marked groups.',
+  ]) {
+    assert.ok(formalizedResults.includes(`<strong>${label}</strong>`), `A bold paragraph label is missing: ${label}`);
+  }
+  assert.match(
+    formalizedResults,
+    /href="#[^"]*theorem-notation[^"]*"[^>]*data-footnote-ref/,
+    'The theorem overview must link to its notation footnote',
+  );
+  const theoremNotation = thesis.match(
+    /<li\b[^>]*\bid="[^"]*theorem-notation[^"]*"[^>]*>[\s\S]*?<\/li>/,
+  )?.[0];
+  assert.ok(theoremNotation, 'The theorem notation footnote is missing');
+  assert.match(theoremNotation, /Throughout this section[\s\S]*field of characteristic/);
+  assert.match(theoremNotation, /negative ranks[\s\S]*signed-rank components/);
+  assert.match(theoremNotation, /positive-rank Whitney[\s\S]*rank zero[\s\S]*augmentation/);
+  assert.match(theoremNotation, /class="katex-display"/, 'Padded-label notation must render in the footnote');
+  assert.doesNotMatch(theoremNotation, /katex-error/, 'Footnote formulas must parse successfully');
+  assert.doesNotMatch(
+    formalizedResults,
+    /negative ranks|augmented homology model/,
+    'The signed-rank and augmentation qualifications belong in the notation footnote',
+  );
+  assert.match(formalizedResults, /labelwise stability/, 'PD stability must keep its labelwise scope explicit');
+  assert.match(
+    formalizedResults,
+    /horizontal-strip case of the Littlewood-Richardson rule/,
+    'Littlewood-Richardson coverage must stay scoped to the formalized Pieri case',
+  );
+  for (const result of [
+    'an explicit FI stability range',
+    'eventual polynomial dimension',
+    'eventual induced structure',
+    'rational Hilbert series',
+    'detecting eventual exactness',
+    'the algebraic outer extension',
+    'free-group degree-one cohomology as an FI-module',
+    'finite generation through spectral sequences',
+    'characteristic-polynomial conservation',
+    'sign-conjugation isomorphism',
+    'even-block sign correction',
+    'graded Whitney Schur decomposition',
+  ]) {
+    assert.ok(formalizedResults.includes(result), `A newly recorded mathematical result is missing: ${result}`);
+  }
+  assert.match(formalizedResults, /finite exhaustive\s+filtration/);
+  assert.match(formalizedResults, /finite-dimensional and supported in/);
+  assert.match(formalizedResults, /raw rank-zero convention/);
+  assert.match(formalizedResults, /sign-twisted multilinear Lie factors/);
+  const spectralScope = thesis.match(
+    /<li\b[^>]*\bid="[^"]*spectral-scope[^"]*"[^>]*>[\s\S]*?<\/li>/,
+  )?.[0];
+  assert.ok(spectralScope, 'The spectral results need their supplied-data scope footnote');
+  assert.match(spectralScope, /now integrated and explained/);
+  assert.match(spectralScope, /supplied data/);
+  assert.match(formalizedResults, /When at least one marking is retained/);
+  assert.match(formalizedResults, /no natural choice/);
+  for (const href of [
+    'https://arxiv.org/html/1204.4533v4',
+    'https://arxiv.org/html/1505.04294v1',
+    'https://doi.org/10.1007/bfb0067708',
+    'https://doi.org/10.1007/978-1-4612-0979-9',
+    'https://arxiv.org/html/1505.04196v3',
+    'https://doi.org/10.1016/0097-3165(82)90017-6',
+  ]) {
+    assert.ok(formalizedResults.includes(`href="${href}"`), `A theorem reference is missing: ${href}`);
+  }
+  assert.doesNotMatch(
+    thesis,
+    /knowyourmeme\.com|mordor|Uniform bounds and the remaining conditions/,
+    'The meme link and superseded FI status must remain absent',
+  );
   assert.deepEqual(
     [...thesis.matchAll(/data-thesis-figure="([^"]+)"/g)].map(([, kind]) => kind),
-    ['blueprint', 'textbook'],
+    ['blueprint', 'textbook', 'project-board', 'metrics'],
     'The thesis figures must appear in narrative order',
   );
-  for (const [kind, label] of [['blueprint', 'blueprint'], ['textbook', 'reader']]) {
+  for (const [kind, label] of [['blueprint', 'blueprint'], ['textbook', 'reader'], ['project-board', 'board'], ['metrics', 'metrics']]) {
     const figure = thesis.match(new RegExp(`<figure\\b[^>]*data-thesis-figure="${kind}"[\\s\\S]*?<\\/figure>`))?.[0];
     assert.ok(figure, `The ${kind} figure must render on the server`);
     assert.match(figure, /data-figure-expanded="false"/, `The ${kind} figure must initially use the article column`);
@@ -414,7 +551,9 @@ if (mode === 'preview') {
     ));
     assert.ok(toggle, `The ${kind} figure needs an accessible width toggle`);
     assert.ok(figure.includes(`id="${toggle[1]}"`), `The ${kind} width toggle must control an existing element`);
-    const expandIcon = 'M15 3h6v6M21 3l-7 7M9 21H3v-6M3 21l7-7';
+    const expandIcon = kind !== 'metrics'
+      ? 'M15 3h6v6M21 3l-7 7M9 21H3v-6M3 21l7-7'
+      : 'M8 5 1 12l7 7M1 12h22M16 5l7 7-7 7';
     assert.ok(toggle[0].includes(`<path d="${expandIcon}"`), `The ${kind} expansion icon must match its resize directions`);
   }
   assert.match(
@@ -460,6 +599,126 @@ if (mode === 'preview') {
     thesis.replace(readingGuide, ''),
     /A few things to try|Use the table of contents|recorded types and proof states/,
     'The reading pointers must no longer be repeated outside the info box',
+  );
+  const projectBoard = thesis.match(/<figure\b[^>]*data-thesis-figure="project-board"[\s\S]*?<\/figure>/)?.[0];
+  assert.ok(projectBoard, 'The real project snapshot must render on the server');
+  for (const role of ['🧮 Mathematical developers', '🔍 Mathematical reviewers', '✍️ Expositors and editors', '🗂️ Project managers']) {
+    assert.ok(thesis.includes(`<strong>${role}</strong>`), `The ${role} persona must be clearly labeled`);
+  }
+  assert.match(thesis, /<h2\b[^>]*\bid="too-many-agents-spoil-the-broth"/);
+  const coordinationSummary = thesis.match(
+    /<figure\b[^>]*\bid="project-board-snapshot"[\s\S]*?<\/figure>\s*([\s\S]*?)(?=<h2\b[^>]*\bid="project-metrics")/,
+  )?.[1];
+  assert.ok(coordinationSummary, 'The coordination summary must follow the board and precede project metrics');
+  assert.ok(
+    [1, 2].includes((coordinationSummary.match(/<p>/g) ?? []).length),
+    'The coordination summary must stay within one or two paragraphs',
+  );
+  assert.doesNotMatch(
+    thesis,
+    /id="(?:issues-as-handoffs|one-board-several-queues|following-a-release)"|story of the release below/,
+    'The lengthy coordination subsections and the dangling release reference must remain absent',
+  );
+  assert.match(projectBoard, /Curated real project/);
+  assert.match(projectBoard, /Read-only snapshot/);
+  assert.match(projectBoard, /data-project-snapshot="2026-11-04T21:16:46Z"/);
+  assert.match(projectBoard, /Twenty-four real issues selected from the 70-item board/);
+  assert.doesNotMatch(projectBoard, /projectSummary_|Snapshot:/);
+  assert.doesNotMatch(projectBoard, /fictional|mock project|acceptance checks recorded/i);
+  assert.match(projectBoard, /data-project-view="all"/);
+  assert.match(projectBoard, /data-project-layout="board"/);
+  assert.deepEqual(
+    [...projectBoard.matchAll(/data-project-column="([^"]+)"/g)].map(([, column]) => column),
+    ['todo', 'in-progress', 'done'],
+  );
+  assert.deepEqual(
+    [...projectBoard.matchAll(/data-project-issue="(\d+)"/g)].map(([, number]) => Number(number)).sort((a, b) => a - b),
+    [21, 23, 24, 26, 28, 36, 38, 40, 52, 54, 56, 60, 63, 65, 69, 114, 115, 116, 117, 118, 122, 128, 130, 132],
+    'All 24 real issue cards must be readable before hydration',
+  );
+  assert.equal((projectBoard.match(/data-project-tab="/g) ?? []).length, 8, 'The snapshot needs its saved views');
+  assert.doesNotMatch(projectBoard, /type="search"|Search selected real issues/);
+  for (const label of ['Reset view', 'Board', 'Table']) {
+    assert.match(
+      projectBoard,
+      new RegExp(`<button\\b(?=[^>]*aria-label="${label}")(?=[^>]*title="${label}")[^>]*><svg\\b[^>]*aria-hidden="true"[\\s\\S]*?<\\/svg><\\/button>`),
+      `${label} must use a labeled icon control`,
+    );
+  }
+  assert.match(projectBoard, /data-label="status:review"/);
+  assert.match(projectBoard, /data-label="status:blocked"/);
+  assert.match(projectBoard, /aria-label="Project layout"/);
+  assert.match(projectBoard, /<dialog\b[^>]*aria-labelledby=/);
+  assert.match(projectBoard, /aria-haspopup="dialog"/);
+  assert.match(projectBoard, /aria-live="polite"/);
+  assert.match(projectBoard, /<noscript>/);
+  assert.match(projectBoard, /private\s+repository/, 'The original-source access boundary must be explained');
+  const metrics = thesis.match(/<figure\b[^>]*data-thesis-figure="metrics"[\s\S]*?<\/figure>/)?.[0];
+  assert.ok(metrics, 'Project metrics must be readable before hydration');
+  assert.match(thesis, /id="project-metrics"/);
+  assert.doesNotMatch(thesis, /id="how-much-code-has-it-taken"/);
+  assert.match(metrics, /data-metrics-snapshot="2026-11-17T23:08:11Z"/);
+  for (const [key, count] of [['commits', 219], ['issues', 70], ['pulls', 87], ['comments', 3167], ['labels', 34]]) {
+    assert.match(metrics, new RegExp(`data-metric="${key}" data-metric-value="${count}"`));
+  }
+  assert.deepEqual(
+    [...metrics.matchAll(/data-metrics-series="([^"]+)"/g)].map(([, key]) => key),
+    ['commits', 'pulls', 'issues'],
+  );
+  assert.match(metrics, /<input\b(?=[^>]*type="range")(?=[^>]*aria-valuetext=)/);
+  assert.match(metrics, /Exact weekly counts/);
+  assert.match(metrics, /<caption>Cumulative counts through each displayed date \(UTC\)<\/caption>/);
+  for (const [marker, count] of [['definition', 56], ['proof', 9], ['statement', 149], ['mathlib', 6], ['unmarked', 42]]) {
+    assert.equal((metrics.match(new RegExp(`data-blueprint-marker="${marker}"`, 'g')) ?? []).length, count);
+  }
+  assert.equal((metrics.match(/data-blueprint-kind="definition"/g) ?? []).length, 81);
+  assert.equal((metrics.match(/data-blueprint-kind="result"/g) ?? []).length, 181);
+  assert.match(metrics, /156,106/);
+  assert.match(metrics, /172,814/);
+  assert.match(metrics, /107db17/);
+  assert.match(metrics, /revision /);
+  assert.match(metrics, /Groups &amp; cohomology/);
+  assert.doesNotMatch(metrics, /Includes uncommitted work|working source; base commit/);
+  assert.match(metrics, /Label creation dates are unavailable/);
+  assert.match(metrics, /the interactive\s+board above shows 24 selected issues/);
+  assert.doesNotMatch(
+    thesis,
+    /a-four-element-example|A four-element example|data-interval-|what-i-am-formalizing|path-to-formalize/,
+    'The removed sections and their table-of-contents entries must stay absent',
+  );
+  const blueprintOpening = thesis.match(
+    /<h2\b[^>]*\bid="blueprints-and-textbooks"[^>]*>[\s\S]*?<\/h2>\s*<p>([\s\S]*?)<\/p>/,
+  )?.[1];
+  assert.ok(blueprintOpening, 'Blueprints and textbooks needs an opening paragraph');
+  assert.match(blueprintOpening, /156,000[\s\S]*491 modules/, 'The updated code summary must open the blueprint section');
+  assert.match(blueprintOpening, /Much of\s+this is prerequisite work/);
+  const remainingWork = thesis.match(
+    /<h2\b[^>]*\bid="what-remains"[\s\S]*?(?=<h2\b|$)/,
+  )?.[0];
+  assert.ok(remainingWork, 'The article must explain the remaining formalization work');
+  assert.match(remainingWork, /cohomology of groups of homotopy equivalences of\s+graphs/);
+  assert.match(remainingWork, /content#page=66"/, 'The graph-group application must link to its thesis chapter');
+  assert.doesNotMatch(remainingWork, /Gamma application/);
+  assert.match(remainingWork, /graded Schur decomposition is now available/);
+  assert.match(remainingWork, /proving convergence/);
+  assert.match(remainingWork, /algebraic marked groups with graph-homotopy classes/);
+  assert.match(thesis, /href="https:\/\/aminsaied\.github\.io\/thesis-lean\/publication\.json"/);
+  const resources = thesis.match(
+    /<h2\b[^>]*\bid="resources"[\s\S]*?(?=<section\b|$)/,
+  )?.[0];
+  assert.ok(resources, 'The article needs a Resources section');
+  for (const href of [
+    '/blog/lean-formal-proofs',
+    'https://ecommons.cornell.edu/server/api/core/bitstreams/c749bfe3-9841-4770-988b-96aff34fa987/content',
+    'https://aminsaied.github.io/thesis-lean/',
+    'https://aminsaied.github.io/thesis-lean/blueprint/dep_graph_document.html',
+  ]) {
+    assert.ok(resources.includes(`href="${href}"`), `A resource link is missing: ${href}`);
+  }
+  assert.match(
+    thesis,
+    /data-footnote-ref/,
+    'The project snapshot footnote must remain available',
   );
 }
 

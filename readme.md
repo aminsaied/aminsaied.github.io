@@ -36,7 +36,128 @@ Preview builds have `noindex` metadata. The start command uses Docusaurus's
 `SIMULATE_PRODUCTION_VISIBILITY=true` setting so unlisted posts also stay out
 of the development server's listings.
 
-The unpublished thesis article opens at `/blog/formalizing-my-thesis-in-lean`. Its blueprint and textbook figures embed public pages and have direct-link alternatives. Each expands independently. The textbook keeps its navigation and proof state; resizing the blueprint reloads its graph. Keep `draft: true` until the author approves publication.
+The unpublished thesis article opens at `/blog/formalizing-my-thesis-in-lean`.
+The thesis draft's editable source is
+`aminsaied/blog/2026-11-03-formalizing-my-thesis-in-lean.md`.
+Open that repository file in the Markdown editor to edit the same copy used
+by the blog. Its source counts use the November 17, 2026 committed-source snapshot
+(23:07 UTC), at `107db17`: 491 mathematical modules and 156,106 lines.
+All 505 counted Lean files match that commit; held blueprint drafts are
+outside this source count. The introduction and
+"What has been formalized" theorem overview include accepted mathematical
+source work reviewed through that date, with
+coefficient, rank, and grading restrictions explicit. Refresh each dated
+scope separately before publication; source acceptance and publication in
+the textbook or blueprint are distinct.
+The November 17 refresh adds eventual induced FI structure, rational Hilbert
+series, homology-growth and exactness criteria, and explicit free-group
+cohomology and algebraic marked groups. The page-to-abutment
+characteristic-polynomial theorem is now integrated. Its supplied-filtration
+hypotheses do not establish concrete graph-group convergence.
+The public textbook was rebuilt from `107db17`; the blueprint and Lean API
+retain `473b8dd`, as recorded in the live `publication.json`. Recent source
+results still need fuller exposition. Status prose must not override newer,
+verified source evidence.
+It is already in the regular blog directory with `draft: true`.
+Publishing requires removing that flag and confirming the post's date;
+its stable slug is `formalizing-my-thesis-in-lean`.
+The live blueprint is embedded from the published thesis site and can be newer
+than the article's dated snapshot. Its direct link remains available if the
+iframe is blocked. Captions and surrounding explanations stay in the
+Markdown source.
+The blueprint, textbook, project snapshot, and metrics dashboard each have independent
+Expand/Collapse controls. They widen only the selected figure to the page
+width with modest gutters, capped at 1,600 pixels and centered in larger
+viewports; the article and other figures keep their current widths.
+The shared `ThesisArticle/FigureExpansion.js` sizing logic adapts on
+resize. Textbook navigation and proof states, and project filters and layout,
+survive toggling. The expanded textbook uses portrait paper proportions
+(height approximately 1.414 times its width), with a minimum responsive
+height to preserve reading space on narrower screens. The expanded blueprint
+and project board/table gain vertical room up to `clamp(36rem, 90vh, 60rem)`;
+short filtered views keep their natural height. These three figures use
+diagonal arrows to indicate expansion in both dimensions.
+The blueprint reloads on expand/collapse because its renderer
+fixes the drawing size at load time; the visible help text explains that this
+resets graph pan and zoom.
+Expansion, reset, layout, and external-link actions use icon controls with hover
+titles, accessible names, and 44-pixel targets. Project saved-view tabs retain
+their text labels. The board search and introductory summary are omitted;
+provenance remains in the captions.
+The textbook reader opens at the live Verso book's skeletal-finite-sets page.
+It uses the book's own table of contents and page navigation, with no separate
+page picker. Lean type tooltips and clickable proof states remain available.
+Examples are checked during the textbook build; the reader displays the
+resulting information. Reading pointers remain editable as Markdown inside
+`TextbookFigure` in the article; its `caption` prop supplies the visible
+provenance text. An info icon in the reader toolbar opens the pointers in a
+small native dialog, dismissible with its close button, Escape, or a backdrop
+click. Opening the guide preserves the book's navigation and proof states.
+On wider screens the iframe renders at 85% scale with a proportionally larger
+internal viewport, giving the text and navigation more room. Narrow readers
+retain the book's natural size and mobile navigation. The enclosing page cannot
+restyle the cross-origin book's header; its title/search overlap must be fixed
+in the published textbook.
+The reader has a direct-link alternative. The live book is updated independently
+of the article's dated code counts and mathematical overview.
+Keep the embedded URL aligned with the published book.
+The project snapshot uses 24 curated real issues from
+`ThesisArticle/projectBoardData.mjs`, with saved views, intersecting label
+filters, board/table layouts, and keyboard-accessible issue
+dialogs. Its November 4, 2026 metadata captures a selection from the 70-item
+private `aminsaied/thesis-lean` project. Counts describe only that selection.
+Titles, full label arrays, issue state, and project Status are copied separately;
+columns use the recorded project Status. Dated handoffs and acceptance scopes
+are edited summaries, with internal runtime details omitted. Connected-work
+links follow thread references, rather than native GitHub dependency edges.
+Original issue/comment links are marked private. The component makes no API
+requests and persists no reader changes.
+Changing saved views clears ad hoc filters; Reset view restores the initial
+board without changing its width. Refresh source metadata, dated summaries,
+provenance links, and the capture timestamp together. Preserve historical scope boundaries and distinguish
+recorded labels from later theorem progress; the article's source counts
+use the separate November 17 committed-source snapshot.
+
+The metrics dashboard uses `ThesisArticle/metricsData.json`: repository-wide
+counts, cumulative weekly activity, current custom-label usage, and a dated
+blueprint annotation map. It makes no runtime API requests. Native SVG,
+keyboard-operable timeline scrubbing, exact data tables, and theme-aware
+styles keep the figure usable in the article and at full width.
+GitHub/blueprint metrics and source-line counts were refreshed on November 17,
+2026 (UTC). GitHub commits describe published main-branch history; source
+counts match the verified main revision. The board's 24 selected issues remain
+a historical November 4 selection, independent of the current repository totals.
+
+Regenerate metrics with `python3 aminsaied/scripts/generate-thesis-metrics.py
+--source-dir <private-artifact-directory> --captured-at <UTC-timestamp>
+--output aminsaied/src/components/ThesisArticle/metricsData.json`.
+Inputs are archived `metrics-{issues,pulls,labels,commits}-source.json`
+metadata arrays, `metrics-blueprint-source.html`, and `metrics-code-source.json`;
+keep raw inputs outside the repository. The code snapshot records its UTC
+capture time, base revision, working-tree flag, file and line totals, source
+areas, and the SHA-256 of a complete per-file source manifest. Count `.lean`
+files under `ThesisLean/` as mathematical source and under `ThesisDocs/` as
+book/helper source; the remaining root/build files include `ThesisDocsMain.lean`.
+The mathematical chart groups `ThesisLean/Gamma/` and
+`ThesisLean/GroupCohomology/` as "Groups & cohomology".
+Set `workingTree` from the counted Lean files, rather than unrelated dirty
+documentation; verify clean-count bytes against their recorded Git revision.
+Exclude ignored dependencies, generated files, and external proof artifacts.
+The generator records input hashes, validates unique records and source totals,
+and rejects unfamiliar graph serialization/status markers.
+Collect every REST page with `state=all` for issues/PRs; exclude PR records
+from the issues endpoint. Commits are those reachable from `main`, including
+merges, grouped by committer date. Timeline observations are cumulative at
+the end of each UTC Monday-to-Sunday week, with a partial final week.
+Comments sum issue-thread counts only. Label usage counts open and closed
+issues carrying each current label; it overlaps across labels. The inventory
+separates custom and default labels and supplies no label-creation history.
+Blueprint squares are definitions; circles are theorem/lemma nodes. Filled
+markers, statement-only borders, Mathlib imports, and absent markers remain
+separate. Node counts are annotation inventories, not a thesis-completion
+percentage. Refresh the archived code snapshot, dashboard data, and article's
+source-count tables together. Source size includes comments and blanks;
+mathematical acceptance and publication need separate evidence.
 
 ## Build and check
 
@@ -62,6 +183,9 @@ blog selection, the six unlisted talk URLs and their real PDF assets, the public
 Lean article and its diagrams, the composition-factors article and its exact data,
 locally bundled KaTeX fonts, and exclusion of preview articles from production
 pages and feeds. Docusaurus also rejects broken internal links during the build.
+The project snapshot's isolated data/filter cases are in
+`aminsaied/scripts/project-board.test.mjs`; run them separately when requested
+with `node --test aminsaied/scripts/project-board.test.mjs`.
 
 ## Editing content
 
@@ -73,7 +197,7 @@ pages and feeds. Docusaurus also rejects broken internal links during the build.
 | Selected publications | `aminsaied/src/pages/publications.mdx` |
 | Blog posts | `aminsaied/blog/` |
 | Lean proof walkthrough and constraint diagram | `aminsaied/src/components/LeanArticle/` |
-| Thesis draft and its live blueprint/textbook figures | `aminsaied/blog/2026-11-03-formalizing-my-thesis-in-lean.md`, `aminsaied/src/components/ThesisArticle/` |
+| Thesis draft, blueprint, textbook reader, project board, and metrics | `aminsaied/blog/2026-11-03-formalizing-my-thesis-in-lean.md`, `aminsaied/src/components/ThesisArticle/` |
 | Unlisted preview samples | `aminsaied/blog/preview/` |
 | Composition-factor figures and generated data | `aminsaied/src/components/CompositionFactors/` |
 | Blog index layout | `aminsaied/src/theme/BlogListPage/index.js` |

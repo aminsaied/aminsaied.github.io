@@ -1,0 +1,1747 @@
+{
+  "capturedAt": "2026-11-17T23:08:11Z",
+  "repository": "aminsaied/thesis-lean",
+  "inputSha256": {
+    "issues": "4ed29b44c5a74536ba4bb0b4d13c5775a0206f13ae5af0a8391c816c233068c6",
+    "pulls": "0a86031ce6ba356bb1dac75db1bd308f3a5171af2c7c2a76e0dd5c6e7bc6910b",
+    "labels": "14f6569fec96e1b1b4b53442cadb73798f151e12c8a71abc90f2e4640e33e16d",
+    "commits": "852967a2a54df4d47fd404c2a7cb4803facbc3cb16ffc849650256d7ce25e160",
+    "blueprint": "8a0100f172ea047bb1ac32462b80e8b609a2c02ec6ce077ea67c5eaf3af8e743",
+    "code": "4a84b0885b105e528734ca287ffafc68a11563b8ffce268b85d86ead3b93e951"
+  },
+  "totals": {
+    "commits": 219,
+    "issues": 70,
+    "openIssues": 24,
+    "pulls": 87,
+    "mergedPulls": 41,
+    "openPulls": 14,
+    "issueComments": 3167,
+    "labels": 43,
+    "customLabels": 34
+  },
+  "weeks": [
+    {
+      "start": "2026-05-25",
+      "through": "2026-05-31",
+      "commits": 1,
+      "pulls": 0,
+      "issues": 0
+    },
+    {
+      "start": "2026-06-01",
+      "through": "2026-06-07",
+      "commits": 2,
+      "pulls": 0,
+      "issues": 0
+    },
+    {
+      "start": "2026-06-08",
+      "through": "2026-06-14",
+      "commits": 9,
+      "pulls": 2,
+      "issues": 0
+    },
+    {
+      "start": "2026-06-15",
+      "through": "2026-06-21",
+      "commits": 11,
+      "pulls": 3,
+      "issues": 0
+    },
+    {
+      "start": "2026-06-22",
+      "through": "2026-06-28",
+      "commits": 28,
+      "pulls": 5,
+      "issues": 0
+    },
+    {
+      "start": "2026-06-29",
+      "through": "2026-07-05",
+      "commits": 28,
+      "pulls": 5,
+      "issues": 0
+    },
+    {
+      "start": "2026-07-06",
+      "through": "2026-07-12",
+      "commits": 28,
+      "pulls": 5,
+      "issues": 0
+    },
+    {
+      "start": "2026-07-13",
+      "through": "2026-07-19",
+      "commits": 52,
+      "pulls": 16,
+      "issues": 0
+    },
+    {
+      "start": "2026-07-20",
+      "through": "2026-07-26",
+      "commits": 52,
+      "pulls": 16,
+      "issues": 0
+    },
+    {
+      "start": "2026-07-27",
+      "through": "2026-08-02",
+      "commits": 59,
+      "pulls": 20,
+      "issues": 0
+    },
+    {
+      "start": "2026-08-03",
+      "through": "2026-08-09",
+      "commits": 59,
+      "pulls": 20,
+      "issues": 0
+    },
+    {
+      "start": "2026-08-10",
+      "through": "2026-08-16",
+      "commits": 59,
+      "pulls": 20,
+      "issues": 0
+    },
+    {
+      "start": "2026-08-17",
+      "through": "2026-08-23",
+      "commits": 59,
+      "pulls": 20,
+      "issues": 0
+    },
+    {
+      "start": "2026-08-24",
+      "through": "2026-08-30",
+      "commits": 59,
+      "pulls": 20,
+      "issues": 0
+    },
+    {
+      "start": "2026-08-31",
+      "through": "2026-09-06",
+      "commits": 59,
+      "pulls": 20,
+      "issues": 0
+    },
+    {
+      "start": "2026-09-07",
+      "through": "2026-09-13",
+      "commits": 71,
+      "pulls": 69,
+      "issues": 70
+    },
+    {
+      "start": "2026-09-14",
+      "through": "2026-09-20",
+      "commits": 105,
+      "pulls": 87,
+      "issues": 70
+    },
+    {
+      "start": "2026-09-21",
+      "through": "2026-09-27",
+      "commits": 105,
+      "pulls": 87,
+      "issues": 70
+    },
+    {
+      "start": "2026-09-28",
+      "through": "2026-10-04",
+      "commits": 105,
+      "pulls": 87,
+      "issues": 70
+    },
+    {
+      "start": "2026-10-05",
+      "through": "2026-10-11",
+      "commits": 106,
+      "pulls": 87,
+      "issues": 70
+    },
+    {
+      "start": "2026-10-12",
+      "through": "2026-10-18",
+      "commits": 106,
+      "pulls": 87,
+      "issues": 70
+    },
+    {
+      "start": "2026-10-19",
+      "through": "2026-10-25",
+      "commits": 106,
+      "pulls": 87,
+      "issues": 70
+    },
+    {
+      "start": "2026-10-26",
+      "through": "2026-11-01",
+      "commits": 116,
+      "pulls": 87,
+      "issues": 70
+    },
+    {
+      "start": "2026-11-02",
+      "through": "2026-11-08",
+      "commits": 171,
+      "pulls": 87,
+      "issues": 70
+    },
+    {
+      "start": "2026-11-09",
+      "through": "2026-11-15",
+      "commits": 212,
+      "pulls": 87,
+      "issues": 70
+    },
+    {
+      "start": "2026-11-16",
+      "through": "2026-11-17",
+      "commits": 219,
+      "pulls": 87,
+      "issues": 70
+    }
+  ],
+  "labelGroups": [
+    {
+      "namespace": "agent",
+      "labels": [
+        {
+          "name": "agent:book-engineer",
+          "issues": 0
+        },
+        {
+          "name": "agent:editor",
+          "issues": 13
+        },
+        {
+          "name": "agent:expositor",
+          "issues": 0
+        },
+        {
+          "name": "agent:lean-code-quality",
+          "issues": 0
+        },
+        {
+          "name": "agent:phd",
+          "issues": 41
+        },
+        {
+          "name": "agent:pm",
+          "issues": 16
+        },
+        {
+          "name": "agent:tech-lead",
+          "issues": 0
+        }
+      ]
+    },
+    {
+      "namespace": "type",
+      "labels": [
+        {
+          "name": "type:bug",
+          "issues": 1
+        },
+        {
+          "name": "type:coordination",
+          "issues": 4
+        },
+        {
+          "name": "type:editorial",
+          "issues": 11
+        },
+        {
+          "name": "type:formalization",
+          "issues": 32
+        },
+        {
+          "name": "type:integration",
+          "issues": 9
+        },
+        {
+          "name": "type:planning",
+          "issues": 2
+        },
+        {
+          "name": "type:reporting",
+          "issues": 6
+        },
+        {
+          "name": "type:review",
+          "issues": 2
+        },
+        {
+          "name": "type:tooling",
+          "issues": 3
+        }
+      ]
+    },
+    {
+      "namespace": "topic",
+      "labels": [
+        {
+          "name": "topic:fi",
+          "issues": 12
+        },
+        {
+          "name": "topic:gamma",
+          "issues": 3
+        },
+        {
+          "name": "topic:pd",
+          "issues": 15
+        },
+        {
+          "name": "topic:project",
+          "issues": 19
+        },
+        {
+          "name": "topic:representation-theory",
+          "issues": 29
+        },
+        {
+          "name": "topic:schur",
+          "issues": 7
+        },
+        {
+          "name": "topic:whitney",
+          "issues": 9
+        }
+      ]
+    },
+    {
+      "namespace": "area",
+      "labels": [
+        {
+          "name": "area:formalization",
+          "issues": 44
+        },
+        {
+          "name": "area:operations",
+          "issues": 13
+        },
+        {
+          "name": "area:textbook",
+          "issues": 17
+        }
+      ]
+    },
+    {
+      "namespace": "status",
+      "labels": [
+        {
+          "name": "status:blocked",
+          "issues": 7
+        },
+        {
+          "name": "status:in-progress",
+          "issues": 3
+        },
+        {
+          "name": "status:ready",
+          "issues": 0
+        },
+        {
+          "name": "status:review",
+          "issues": 14
+        }
+      ]
+    },
+    {
+      "namespace": "role",
+      "labels": [
+        {
+          "name": "role:editor",
+          "issues": 0
+        },
+        {
+          "name": "role:math-dev",
+          "issues": 0
+        },
+        {
+          "name": "role:pm",
+          "issues": 0
+        },
+        {
+          "name": "role:supervisor",
+          "issues": 0
+        }
+      ]
+    }
+  ],
+  "blueprint": {
+    "url": "https://aminsaied.github.io/thesis-lean/blueprint/dep_graph_document.html",
+    "nodes": [
+      {
+        "id": "def:fi-module",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "def:fi-induction",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "def:fi-h-zero",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "def:padded-specht",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "def:principal-free-fb-module",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "def:fi-coinvariants",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "thm:outer-cofi-cohomology",
+        "kind": "result",
+        "state": "proof"
+      },
+      {
+        "id": "def:principal-free-fi-module",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "thm:fi-induction-objectwise",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:fi-induction-adjunction",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "prop:fi-h-zero-projection",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:fi-h-zero-induction",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:fi-h-zero-generation",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "def:free-fi-modules",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "thm:stanley-major-index",
+        "kind": "result",
+        "state": "unmarked"
+      },
+      {
+        "id": "def:fi-weight",
+        "kind": "definition",
+        "state": "unmarked"
+      },
+      {
+        "id": "thm:padded-fi-construction",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "def:fi-representation-stability",
+        "kind": "definition",
+        "state": "unmarked"
+      },
+      {
+        "id": "thm:pd-bidegree-hom-comparison",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:fi-eventual-padded-multiplicities",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:fi-induction-principal-free",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "prop:fi-generated-surjectivity",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "def:fi-stability-type",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "thm:fi-tail-coinvariants-exact",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:outer-cofi-sections-zero",
+        "kind": "result",
+        "state": "proof"
+      },
+      {
+        "id": "prop:gamma-concrete-fi-module",
+        "kind": "result",
+        "state": "unmarked"
+      },
+      {
+        "id": "def:fi-finite-generation",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "thm:principal-free-fi-universal",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:fi-induction-subset-sum",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "prop:fi-h-zero-descent",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:pd-fi-tensor-fg",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "lem:gamma-lhs",
+        "kind": "result",
+        "state": "unmarked"
+      },
+      {
+        "id": "thm:free-specht-concrete-bounds",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "prop:gamma-rank-one",
+        "kind": "result",
+        "state": "unmarked"
+      },
+      {
+        "id": "def:puzzle-decompositions",
+        "kind": "definition",
+        "state": "unmarked"
+      },
+      {
+        "id": "thm:fi-character-polynomial",
+        "kind": "result",
+        "state": "unmarked"
+      },
+      {
+        "id": "prop:free-fi-bounds",
+        "kind": "result",
+        "state": "unmarked"
+      },
+      {
+        "id": "prop:fi-bounds-imply-stability",
+        "kind": "result",
+        "state": "unmarked"
+      },
+      {
+        "id": "thm:padded-fi-transition-stability",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:fi-fg-iff-stable",
+        "kind": "result",
+        "state": "unmarked"
+      },
+      {
+        "id": "thm:pd-eventual-hom-dimensions",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:fi-induction-fixed-degree",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "prop:fi-induction-finite-free-fg",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "prop:fi-fixed-head-stability",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "prop:fi-homology-filtration",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "prop:fi-fg-coproduct",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "def:fi-generated-degree",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "prop:fi-fg-quotient",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "prop:principal-free-fi-fg",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:ordinary-whitney-balanced",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "prop:ordinary-whitney-fi",
+        "kind": "result",
+        "state": "unmarked"
+      },
+      {
+        "id": "cor:gamma-character-polynomial",
+        "kind": "result",
+        "state": "unmarked"
+      },
+      {
+        "id": "prop:fi-generated-degree-quotient",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "prop:fi-generated-degree-coproduct",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "prop:principal-free-fi-generated-degree",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "prop:fi-induction-subset-map",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:gamma-finite-generation",
+        "kind": "result",
+        "state": "unmarked"
+      },
+      {
+        "id": "thm:ordinary-whitney-graded-bound",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:ordinary-whitney-forest",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:ordinary-whitney-all-degree-bound",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:pd-stability",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:pd-integer-stability",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "cor:raw-whitney-hom-stability",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:gamma-representation-stability",
+        "kind": "result",
+        "state": "unmarked"
+      },
+      {
+        "id": "def:partition-lattice",
+        "kind": "definition",
+        "state": "unmarked"
+      },
+      {
+        "id": "def:ordinary-whitney",
+        "kind": "definition",
+        "state": "unmarked"
+      },
+      {
+        "id": "prop:ordinary-whitney-decomposition",
+        "kind": "result",
+        "state": "unmarked"
+      },
+      {
+        "id": "thm:extended-whitney-decomposition",
+        "kind": "result",
+        "state": "unmarked"
+      },
+      {
+        "id": "def:pd-objects",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "def:pd-hom",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "prop:pd-comp-projections",
+        "kind": "result",
+        "state": "proof"
+      },
+      {
+        "id": "def:additive-pd-module",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "thm:pd-endomorphisms",
+        "kind": "result",
+        "state": "proof"
+      },
+      {
+        "id": "def:pd-rank-slice",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "def:pd-rank-generation-certificate",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "def:pd-finite-generation-rank",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "def:whitney-rank-generation-interface",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "thm:whitney-fg-rank",
+        "kind": "result",
+        "state": "unmarked"
+      },
+      {
+        "id": "thm:coefficient-pd-fg",
+        "kind": "result",
+        "state": "unmarked"
+      },
+      {
+        "id": "thm:whitney-graded-rank-cover",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:pd-rank-values-finite",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "def:pd-integer-finite-generation",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "def:pd-category",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "def:whitney-model-interface",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "def:pd-submodule",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "def:whitney-no-singleton-submodule",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "thm:external-specht-decomposition",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "cor:whitney-top-multiplicity-stability",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "cor:raw-whitney-multiplicity-stability",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "cor:whitney-stability",
+        "kind": "result",
+        "state": "unmarked"
+      },
+      {
+        "id": "thm:raw-whitney-degree-stable-decompositions",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:raw-whitney-stable-decompositions",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:schur-coefficient-stability",
+        "kind": "result",
+        "state": "unmarked"
+      },
+      {
+        "id": "thm:whitney-top-stable-decompositions",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:mixed-size-partition-homology",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:nonsingleton-partition-homology",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:singleton-partition-tensor-homology",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "prop:whitney-singleton-induction",
+        "kind": "result",
+        "state": "unmarked"
+      },
+      {
+        "id": "thm:ordinary-whitney-top-bound",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "def:ordinary-whitney-fi-graded",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "thm:ordinary-whitney-concentrated",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:gamma-conditional-fg",
+        "kind": "result",
+        "state": "proof"
+      },
+      {
+        "id": "thm:partition-interval-reduction",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:partition-interval-concentration",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:partition-forest-homology",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:interval-tensor-homology",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:ordered-whitney-concentrated",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:partition-cohomology-coordinates",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:interval-positive-tensor-homology",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:whitney-type-concentration",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:whitney-top-representation",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:partition-cohomology-lie-isomorphism",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:interval-shuffle-chain-map",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "def:schur-coefficients",
+        "kind": "definition",
+        "state": "unmarked"
+      },
+      {
+        "id": "thm:puzzle-formula",
+        "kind": "result",
+        "state": "unmarked"
+      },
+      {
+        "id": "def:puzzle-exposition-artifact",
+        "kind": "definition",
+        "state": "unmarked"
+      },
+      {
+        "id": "def:puzzle-algorithm",
+        "kind": "definition",
+        "state": "unmarked"
+      },
+      {
+        "id": "def:puzzle-sage-artifact",
+        "kind": "definition",
+        "state": "unmarked"
+      },
+      {
+        "id": "def:puzzle-assembly",
+        "kind": "definition",
+        "state": "unmarked"
+      },
+      {
+        "id": "prop:puzzle-target-size",
+        "kind": "result",
+        "state": "unmarked"
+      },
+      {
+        "id": "thm:ordered-stabilizer-twisted",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:partition-product-action",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:finite-partition-wreath-stabilizers",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:whitney-fiber-product-homology",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:uniform-partition-homology",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:singleton-stabilizer-homology",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:ordered-diagonal-wreath-stabilizers",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:singleton-orbit-homology",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:singleton-stabilizer-product",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:interval-tensor-symmetry",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:natural-tensor-homology-interchange",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:interval-shuffle-interchange",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:partition-product-homology-interchange",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:partition-power-permutation",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:natural-global-product-homology",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:partition-product-kunneth",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:product-homology-associativity",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:finite-power-homology",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:finite-family-homology",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:partition-power-homology",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:natural-tensor-homology-associativity",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "def:iteratable-proper-product-reduction",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "thm:interval-corner-coassociativity",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "def:finite-power-reduction",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "thm:interval-shuffle-associativity",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:partition-power-wreath-action",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:ordered-whitney-homology-induction",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:whitney-equivariant-orbit-homology",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:whitney-induced-orbit-decomposition",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:singleton-type-homology",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:whitney-induced-type-decomposition",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:orbit-homology-type-independence",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:whitney-type-bottom",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "def:mathlib-finite-sets",
+        "kind": "definition",
+        "state": "mathlib"
+      },
+      {
+        "id": "thm:checked-complete-polynomials",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "def:marked-graph-model",
+        "kind": "definition",
+        "state": "unmarked"
+      },
+      {
+        "id": "def:skeletal-fi",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "def:ordered-partition",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "def:skeletal-fb",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "def:gamma-marking-maps",
+        "kind": "definition",
+        "state": "unmarked"
+      },
+      {
+        "id": "prop:gamma-extension",
+        "kind": "result",
+        "state": "unmarked"
+      },
+      {
+        "id": "def:outer-cofi-group",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "def:additive-fi-module",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "def:gamma-marked-interface",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "def:fb-to-fi",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "def:extended-whitney",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "def:ordered-partition-type-profile",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "def:whitney-pd-partition-action",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "thm:partition-lower-product",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "def:singleton-insertion",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "def:ordered-partition-stabilizers",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "def:no-singleton-blocks",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "thm:ordered-partition-actions",
+        "kind": "result",
+        "state": "proof"
+      },
+      {
+        "id": "thm:gamma-fi-interface",
+        "kind": "result",
+        "state": "proof"
+      },
+      {
+        "id": "def:fi-spectral-sequence-interface",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "def:additive-fi-functor",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "lem:singleton-complex-restriction",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:whitney-pd-module",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "def:ordered-whitney-orbit-complex",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "lem:no-singleton-vanishing",
+        "kind": "result",
+        "state": "unmarked"
+      },
+      {
+        "id": "def:partition-wreath-coordinates",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "thm:ordered-partition-type-orbits",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:whitney-pd-interval-transport",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "def:whitney-generated-no-singletons",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "thm:inserted-singleton",
+        "kind": "result",
+        "state": "proof"
+      },
+      {
+        "id": "thm:ordered-stabilizer-type-conjugacy",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "lem:checked-no-singleton-bound",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "def:lie-smodule",
+        "kind": "definition",
+        "state": "unmarked"
+      },
+      {
+        "id": "thm:fi-induction-exact",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:whitney-homology-split",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:interval-shuffle-naturality",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:interval-shuffle-retraction",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:interval-shuffle-equivalence",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "def:mathlib-homotopy",
+        "kind": "definition",
+        "state": "mathlib"
+      },
+      {
+        "id": "thm:tensor-single-complexes",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:interval-shuffle-cancellation",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:natural-tensor-homology",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "def:ordinary-whitney-graded",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "thm:whitney-ordering-descent",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "cor:whitney-top-hom-stability",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:partition-power-internal-action",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:whitney-raw-bottom-representation",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:whitney-no-singleton-closure",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:power-family-naturality",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:checked-schur-free-lie",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:whole-fiber-induction",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:ordered-whitney-chain-induction",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:partition-growing-combs",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:partition-cohomology-lie-surjective",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "def:two-sided-regular",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "thm:singleton-diagonal-stabilizer",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:singleton-homology-induction",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:singleton-standard-induction",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:singleton-specht-factor",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "def:puzzle-figures-artifact",
+        "kind": "definition",
+        "state": "unmarked"
+      },
+      {
+        "id": "def:puzzle-reproduction-artifact",
+        "kind": "definition",
+        "state": "unmarked"
+      },
+      {
+        "id": "thm:whitney-all-degree-rank-fg",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:pd-integer-rank-values-finite",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:singleton-homology-restriction",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:singleton-integer-type",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:whitney-rank-truncation",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:partition-chain-bracketing",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:partition-chain-local-relations",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:partition-chain-signed-relations",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:partition-rank-two-refinements",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:partition-rank-two-cancellation",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:partition-coboundary-cancellation",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:partition-coface-incidence",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "def:order-complex",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "def:partition-cochain-cohomology",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "thm:partition-cohomology-lie-map",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "def:order-cohomology-action",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "thm:whitney-homology-comparison",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:whitney-orbit-homology-splitting",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:whitney-orbit-coproduct",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:whitney-homology-finite",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:order-cohomology-duality",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "def:free-pd-modules",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "thm:whitney-integer-type-index",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:singleton-ambient-inclusion",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "def:pd-coordinate-swap",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "def:coefficient-pd-module",
+        "kind": "definition",
+        "state": "unmarked"
+      },
+      {
+        "id": "def:pdi-category",
+        "kind": "definition",
+        "state": "unmarked"
+      },
+      {
+        "id": "thm:pd-coordinate-hom-swap",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "def:smodules-schur",
+        "kind": "definition",
+        "state": "unmarked"
+      },
+      {
+        "id": "def:checked-schur-functor",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "thm:lie-prescribed-duality",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "thm:partition-forest-count",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "def:partition-relative-rank",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "def:mathlib-representations",
+        "kind": "definition",
+        "state": "mathlib"
+      },
+      {
+        "id": "thm:specht-tensor-coinvariants-hom",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "def:mathlib-group-cohomology",
+        "kind": "definition",
+        "state": "mathlib"
+      },
+      {
+        "id": "def:lr-symmetric-functions",
+        "kind": "definition",
+        "state": "unmarked"
+      },
+      {
+        "id": "thm:checked-multilinear-lie",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "def:gamma-pullback-interface",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "def:mathlib-category-theory",
+        "kind": "definition",
+        "state": "mathlib"
+      },
+      {
+        "id": "thm:gamma-interface-group",
+        "kind": "result",
+        "state": "proof"
+      },
+      {
+        "id": "thm:induction-conjugation",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "def:standard-tableaux",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "thm:native-induction-comparisons",
+        "kind": "result",
+        "state": "statement"
+      },
+      {
+        "id": "def:gamma-model-interface",
+        "kind": "definition",
+        "state": "definition"
+      },
+      {
+        "id": "def:mathlib-partitions",
+        "kind": "definition",
+        "state": "mathlib"
+      }
+    ],
+    "counts": {
+      "definition": 56,
+      "proof": 9,
+      "statement": 149,
+      "unmarked": 42,
+      "mathlib": 6
+    },
+    "kinds": {
+      "definition": 81,
+      "result": 181
+    },
+    "edges": 446
+  },
+  "source": {
+    "date": "2026-11-17",
+    "capturedAt": "2026-11-17T23:07:28Z",
+    "revision": "107db1776fad79c36255b5d0667b5eb5a4f10b83",
+    "workingTree": false,
+    "manifestSha256": "d732aed13a93b0d13e3548c21d8c05a598c12b405af836b2fa504cd3599519cc",
+    "files": 505,
+    "lines": 172814,
+    "libraryFiles": 491,
+    "libraryLines": 156106,
+    "bookFiles": 10,
+    "bookLines": 16139,
+    "rootFiles": 4,
+    "rootLines": 569,
+    "areas": [
+      {
+        "name": "Representation theory",
+        "lines": 41535
+      },
+      {
+        "name": "Whitney & supporting constructions",
+        "lines": 43875
+      },
+      {
+        "name": "FI-module machinery",
+        "lines": 54738
+      },
+      {
+        "name": "PD-module machinery",
+        "lines": 5319
+      },
+      {
+        "name": "Groups & cohomology",
+        "lines": 6901
+      },
+      {
+        "name": "Core categories & support",
+        "lines": 3738
+      }
+    ],
+    "specht": {
+      "files": 47,
+      "lines": 27298
+    }
+  }
+}
